@@ -19,36 +19,38 @@
 <meta name="image:Background image" content="https://64.media.tumblr.com/936f4c6626f2b3cc31b795d111fb5f06/0406176e5a4be12b-e9/s2048x3072/1631bd1e9f02fb60df68f420c422931a692fa8ef.gif">
 <meta name="image:Sidebar image" content="https://64.media.tumblr.com/9639fa4a405af20a84fef13f36cd0116/0406176e5a4be12b-01/s2048x3072/01993119787facb4be0c57e1afde2992d04616c5.gif">
 
-<meta name="color:Background" content="#070516">
+<meta name="color:Page background" content="#070516">
 <meta name="color:Borders" content="#bb86fc">
 <meta name="color:Box shadows" content="#08061f">
 <meta name="color:Body text" content="#dcdcdc">
-<meta name="color:Bold text" content="#dcdcdc">
-<meta name="color:Italic text" content="#dcdcdc">
 <meta name="color:Headings" content="#bb86fc">
 <meta name="color:Links" content="#e666c0">
 <meta name="color:Links hover" content="#bb86fc">
 <meta name="color:Bullet points" content="#bb86fc">
 <meta name="color:Blockquote borders" content="#e666c0">
+<meta name="color:Text selection" content="#ffffff">
+<meta name="color:Text selection bg" content="#3179b4">
 <meta name="color:Accent 1 bg" content="#1d2767">
 <meta name="color:Accent 1 text" content="#bb86fc">
 <meta name="color:Accent 2 bg" content="#0c0a29">
 <meta name="color:Accent 2 text" content="#e666c0">
+<meta name="color:Button hover bg" content="#bb86fc">
+<meta name="color:Button hover text" content="#08061f">
+<meta name="color:Sidebar blog title" content="#e666c0">
+<meta name="color:Sidebar ring text" content="#e666c0">
+<meta name="color:Bio quote" content="#bc97e6">
+<meta name="color:Bio name" content="#4dddfa">
 <meta name="color:Post bg" content="#0c0a29">
-<meta name="color:Post usernames bg" content="#120f33">
-<meta name="color:Post usernames text" content="#bb86fc">
-<meta name="color:Post audio player bg" content="#120f33">
-<meta name="color:Post audio player text" content="#dcdcdc">
-<meta name="color:Post links overlay" content="#282828">
-<meta name="color:Post links overlay text" content="#ffffff">
+<meta name="color:Post username bg" content="#120f33">
+<meta name="color:Post username text" content="#bb86fc">
+<meta name="color:Post pinned bg" content="#0c0a29">
+<meta name="color:Post pinned text" content="#bb86fc">
+<meta name="color:Post link overlay bg" content="#282828">
+<meta name="color:Post link overlay text" content="#ffffff">
+<meta name="color:Post audio bg" content="#120f33">
+<meta name="color:Post audio text" content="#dcdcdc">
 <meta name="color:Post poll bg" content="#120f33">
 <meta name="color:Post poll text" content="#bb86fc">
-<meta name="color:Post pinned label" content="#0c0a29">
-<meta name="color:Post pinned text" content="#bb86fc">
-<meta name="color:Sidebar image text" content="#e666c0">
-<meta name="color:Sidebar blog title" content="#e666c0">
-<meta name="color:Text selection" content="#ffffff">
-<meta name="color:Text selection bg" content="#3179b4">
 <meta name="color:Scrollbar" content="#bb86fc">
 
 <meta name="select:Body font family" title="Share Tech Mono" content="Share Tech Mono">
@@ -154,37 +156,39 @@
         --monospaceFontFamily: 'Share Tech Mono', monospace;
 
         /* COLORS (in rgb values format) */
-        --accent1BgColor: {RGBcolor:Accent 1 bg};
-        --accent1TextColor: {RGBcolor:Accent 1 text};
-        --accent2BgColor: {RGBcolor:Accent 2 bg};
-        --accent2TextColor: {RGBcolor:Accent 2 text};
-        --backgroundColor: {RGBcolor:Background};
-        --bordersColor: {RGBcolor:Borders};
-        --boxShadowsColor: {RGBcolor:Box shadows};
-        --bodyTextColor: {RGBcolor:Body text};
-        --boldTextColor: {RGBcolor:Bold text};
-        --italicTextColor: {RGBcolor:Italic text};
-        --headingsColor: {RGBcolor:Headings};
-        --linksColor: {RGBcolor:Links};
-        --linksHoverColor: {RGBcolor:Links hover};
-        --bulletPointsColor: {RGBcolor:Bullet points};
-        --blockquoteBordersColor: {RGBcolor:Blockquote borders};
-        --postBgColor: {RGBcolor:Post bg};
-        --postAudioPlayerBgColor: {RGBcolor:Post audio player bg};
-        --postAudioPlayerTextColor: {RGBcolor:Post audio player text};
-        --postLinksOverlayColor: {RGBcolor:Post links overlay};
-        --postLinksOverlayTextColor: {RGBcolor:Post links overlay text};
-        --postPollBgColor: {RGBcolor:Post poll bg};
-        --postPollTextColor: {RGBcolor:Post poll text};
-        --postPinnedLabelColor: {RGBcolor:Post pinned label};
-        --postPinnedTextColor: {RGBcolor:Post pinned text};
-        --postUsernamesBgColor: {RGBcolor:Post usernames bg};
-        --postUsernamesTextColor: {RGBcolor:Post usernames text};
-        --sidebarImageTextColor: {RGBcolor:Sidebar image text};
-        --sidebarBlogTitleColor: {RGBcolor:Sidebar blog title};
-        --textSelectionColor: {RGBcolor:Text selection};
-        --textSelectionBgColor: {RGBcolor:Text selection bg};
-        --scrollbarColor: {RGBcolor:Scrollbar};
+        --color-bg: {RGBcolor:Page background};
+        --color-border: {RGBcolor:Borders};
+        --color-shadow: {RGBcolor:Box shadows};
+        --color-text: {RGBcolor:Body text};
+        --color-heading: {RGBcolor:Headings};
+        --color-link: {RGBcolor:Links};
+        --color-link-hover: {RGBcolor:Links hover};
+        --color-bullet: {RGBcolor:Bullet points};
+        --color-blockquote-border: {RGBcolor:Blockquote borders};
+        --color-selection-text: {RGBcolor:Text selection};
+        --color-selection-bg: {RGBcolor:Text selection bg};
+        --color-accent-1-bg: {RGBcolor:Accent 1 bg};
+        --color-accent-1-text: {RGBcolor:Accent 1 text};
+        --color-accent-2-bg: {RGBcolor:Accent 2 bg};
+        --color-accent-2-text: {RGBcolor:Accent 2 text};
+        --color-hover-bg: {RGBcolor:Button hover bg};
+        --color-hover-text: {RGBcolor:Button hover text};
+        --color-sidebar-title: {RGBcolor:Sidebar blog title};
+        --color-sidebar-ring-text: {RGBcolor:Sidebar ring text};
+        --color-bio-quote: {RGBcolor:Bio quote};
+        --color-bio-name: {RGBcolor:Bio name};
+        --color-post-bg: {RGBcolor:Post bg};
+        --color-post-username-bg: {RGBcolor:Post username bg};
+        --color-post-username-text: {RGBcolor:Post username text};
+        --color-post-pinned-bg: {RGBcolor:Post pinned bg};
+        --color-post-pinned-text: {RGBcolor:Post pinned text};
+        --color-post-link-overlay-bg: {RGBcolor:Post link overlay bg};
+        --color-post-link-overlay-text: {RGBcolor:Post link overlay text};
+        --color-post-audio-bg: {RGBcolor:Post audio bg};
+        --color-post-audio-text: {RGBcolor:Post audio text};
+        --color-post-poll-bg: {RGBcolor:Post poll bg};
+        --color-post-poll-text: {RGBcolor:Post poll text};
+        --color-scrollbar: {RGBcolor:Scrollbar};
 
         /* LAYOUT & BACKGROUND */
         --bgImage: url('{image:Background image}');

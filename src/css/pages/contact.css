@@ -45,8 +45,8 @@ body.contact-page {
     left: 0;
     width: 180px;
     height: 180px;
-    -webkit-mask-image: conic-gradient(from 0deg, black 0deg 60deg, transparent 60deg 177deg, black 177deg 360deg);
-    mask-image: conic-gradient(from 0deg, black 0deg 60deg, transparent 60deg 177deg, black 177deg 360deg);
+    -webkit-mask-image: conic-gradient(from 0deg, currentColor 0deg 60deg, transparent 60deg 177deg, currentColor 177deg 360deg);
+    mask-image: conic-gradient(from 0deg, currentColor 0deg 60deg, transparent 60deg 177deg, currentColor 177deg 360deg);
 }
 
 @keyframes rotateText {
@@ -79,7 +79,7 @@ body.contact-page {
 
 .ping-title {
     font-family: var(--monospaceFontFamily);
-    color: rgb(var(--headingsColor));
+    color: rgb(var(--color-heading));
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1.5px;
@@ -116,8 +116,8 @@ body.contact-page {
     align-items: center;
     padding: 2px 16px;
     text-decoration: none !important;
-    background-color: rgba(var(--accent2BgColor), 0.7);
-    color: rgb(var(--accent1TextColor));
+    background-color: rgba(var(--color-accent-2-bg), 0.7);
+    color: rgb(var(--color-accent-1-text));
     border: none;
     cursor: pointer;
     transition:
@@ -127,16 +127,16 @@ body.contact-page {
         box-shadow 0.2s ease,
         filter 0.2s ease;
     box-shadow:
-        0 -2px 0 0 rgb(var(--accent2BgColor)),
-        2px 0 0 0 rgb(var(--accent2BgColor)),
-        0 2px 0 0 rgb(var(--accent2BgColor)),
-        -2px 0 0 0 rgb(var(--accent2BgColor)),
-        0 0 0 2px rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
-    filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
+        0 -2px 0 0 rgb(var(--color-accent-2-bg)),
+        2px 0 0 0 rgb(var(--color-accent-2-bg)),
+        0 2px 0 0 rgb(var(--color-accent-2-bg)),
+        -2px 0 0 0 rgb(var(--color-accent-2-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
+    filter: drop-shadow(4px 4px 0 rgb(var(--color-shadow)));
 }
 
 .pixel-contact-btn i {
@@ -161,15 +161,15 @@ body.contact-page {
 }
 
 .pixel-contact-btn:hover {
-    color: rgb(var(--accent2TextColor));
-    background-color: rgb(var(--accent2BgColor));
+    color: rgb(var(--color-accent-2-text));
+    background-color: rgb(var(--color-accent-2-bg));
     transform: translateY(-4px);
-    filter: drop-shadow(8px 8px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(8px 8px 0 rgb(var(--color-shadow)));
 }
 
 .pixel-contact-btn:active {
     transform: scale(0.98) translateY(2px);
-    filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(2px 2px 0 rgb(var(--color-shadow)));
 }
 
 /* =========================================
@@ -189,19 +189,19 @@ body.contact-page {
     font-size: calc(1em - 1px);
     text-transform: lowercase;
     transition: all 0.2s ease-in-out;
-    color: rgb(var(--bordersColor)) !important;
-    background-color: rgb(var(--accent1BgColor));
-    filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
+    color: rgb(var(--color-border)) !important;
+    background-color: rgb(var(--color-accent-1-bg));
+    filter: drop-shadow(4px 4px 0 rgb(var(--color-shadow)));
     box-shadow:
-        0 -2px 0 0 rgb(var(--accent1BgColor)),
-        2px 0 0 0 rgb(var(--accent1BgColor)),
-        0 2px 0 0 rgb(var(--accent1BgColor)),
-        -2px 0 0 0 rgb(var(--accent1BgColor)),
-        0 0 0 2px rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
+        0 -2px 0 0 rgb(var(--color-accent-1-bg)),
+        2px 0 0 0 rgb(var(--color-accent-1-bg)),
+        0 2px 0 0 rgb(var(--color-accent-1-bg)),
+        -2px 0 0 0 rgb(var(--color-accent-1-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
 }
 
 .return-home i {
@@ -211,25 +211,25 @@ body.contact-page {
 }
 
 .return-home:hover {
-    color: rgb(var(--boxShadowsColor)) !important;
-    background-color: #bb86fc;
+    color: rgb(var(--color-hover-text)) !important;
+    background-color: rgb(var(--color-hover-bg));
     transform: translateY(-4px);
-    filter: drop-shadow(6px 8px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(6px 8px 0 rgb(var(--color-shadow)));
     box-shadow:
-        0 -2px 0 0 #bb86fc,
-        2px 0 0 0 #bb86fc,
-        0 2px 0 0 #bb86fc,
-        -2px 0 0 0 #bb86fc,
-        0 0 0 2px rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
+        0 -2px 0 0 rgb(var(--color-hover-bg)),
+        2px 0 0 0 rgb(var(--color-hover-bg)),
+        0 2px 0 0 rgb(var(--color-hover-bg)),
+        -2px 0 0 0 rgb(var(--color-hover-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
 }
 
 .return-home:active {
     transform: scale(0.9) translateY(2px);
-    filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(2px 2px 0 rgb(var(--color-shadow)));
 }
 
 /* =========================================

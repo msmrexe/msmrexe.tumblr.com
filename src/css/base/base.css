@@ -38,13 +38,13 @@
 }
 
 ::-moz-selection {
-    color: rgb(var(--textSelectionColor));
-    background: rgb(var(--textSelectionBgColor));
+    color: rgb(var(--color-selection-text));
+    background: rgb(var(--color-selection-bg));
 }
 
 ::selection {
-    color: rgb(var(--textSelectionColor));
-    background: rgb(var(--textSelectionBgColor));
+    color: rgb(var(--color-selection-text));
+    background: rgb(var(--color-selection-bg));
 }
 
 article,
@@ -63,7 +63,7 @@ summary {
 }
 
 html {
-    background-color: rgb(var(--backgroundColor));
+    background-color: rgb(var(--color-bg));
     overflow-y: scroll;
     scrollbar-gutter: stable;
 }
@@ -71,13 +71,13 @@ html {
 body {
     display: flex;
     position: relative;
-    background-color: rgb(var(--backgroundColor));
+    background-color: rgb(var(--color-bg));
     font-family: var(--bodyFontFamily);
     font-size: var(--bodyFontSize);
     line-height: 1.5;
     word-break: break-word;
     word-wrap: break-word;
-    color: rgb(var(--bodyTextColor));
+    color: rgb(var(--color-text));
     animation: fadeInAnimation ease 3s;
     animation-iteration-count: 1;
     animation-fill-mode: forwards;
@@ -122,12 +122,12 @@ a,
 a:link,
 a:visited {
     text-decoration: var(--textLinksDecoration);
-    color: rgb(var(--linksColor));
+    color: rgb(var(--color-link));
     transition: all 0.1s ease;
 }
 
 a:hover {
-    color: rgb(var(--linksHoverColor));
+    color: rgb(var(--color-link-hover));
 }
 
 a img {
@@ -162,7 +162,7 @@ h5,
 h6 {
     position: relative;
     margin: var(--bodyFontSize) 0;
-    color: rgb(var(--headingsColor));
+    color: rgb(var(--color-heading));
 }
 
 p,
@@ -208,7 +208,7 @@ ol > li:before {
     text-align: right;
     direction: rtl;
     white-space: nowrap;
-    color: rgb(var(--bulletPointsColor));
+    color: rgb(var(--color-bullet));
 }
 
 ul {
@@ -233,7 +233,7 @@ body[data-shape="heart"] ul > li:before {
     top: 0.25em;
     width: 0.8em;
     height: 0.8em;
-    background-color: rgb(var(--bulletPointsColor));
+    background-color: rgb(var(--color-bullet));
     -webkit-mask: var(--heartBulletOutlineSVG);
     mask: var(--heartBulletOutlineSVG);
 }
@@ -243,7 +243,7 @@ body[data-shape="circle"] ul > li:before {
     top: 0;
     font-size: 16px;
     line-height: calc(var(--bodyFontSize) * 1.2);
-    color: rgb(var(--bulletPointsColor));
+    color: rgb(var(--color-bullet));
 }
 
 /* Custom Terminal Bullets for post entries and contact terminal lists */
@@ -267,19 +267,19 @@ body[data-shape="heart"] ul.terminal-list > li::before {
     font-family: var(--monospaceFontFamily) !important;
     font-size: 8.5px !important;
     font-weight: bold !important;
-    color: rgb(var(--bulletPointsColor)) !important;
+    color: rgb(var(--color-bullet)) !important;
     position: absolute !important;
     left: 0 !important;
     top: 2px !important;
     -webkit-transform: none !important;
     transform: none !important;
-    text-shadow: 2px 2px 0 rgb(var(--boxShadowsColor)) !important;
+    text-shadow: 2px 2px 0 rgb(var(--color-shadow)) !important;
 }
 
 /* Blockquote, Code & Divider */
 blockquote {
     position: relative;
-    background-color: rgb(var(--boxShadowsColor));
+    background-color: rgb(var(--color-shadow));
     padding: 8px 15px;
     border-radius: 4px;
 }
@@ -292,7 +292,7 @@ blockquote:before {
     width: 3px;
     height: 100%;
     border-radius: 2px;
-    background-color: rgb(var(--blockquoteBordersColor));
+    background-color: rgb(var(--color-blockquote-border));
 }
 
 blockquote > *:first-child {
@@ -307,19 +307,19 @@ pre {
     overflow-x: auto;
     padding: 16px;
     font-family: var(--monospaceFontFamily);
-    background-color: rgba(var(--bodyTextColor), 0.1);
+    background-color: rgba(var(--color-text), 0.1);
 }
 
 code {
     padding: 0.2em 0.4em;
     font-family: var(--monospaceFontFamily);
     border-radius: 2px;
-    background-color: rgba(var(--bodyTextColor), 0.1);
+    background-color: rgba(var(--color-text), 0.1);
 }
 
 hr {
     border: 0;
-    border-top: 1px solid rgba(var(--bordersColor), 0.4);
+    border-top: 1px solid rgba(var(--color-border), 0.4);
 }
 
 /* Tooltipster Pixel Theme */
@@ -331,23 +331,23 @@ hr {
     font-family: var(--monospaceFontFamily);
     font-size: calc(1em - 1px);
     text-align: center;
-    color: rgb(var(--bodyTextColor));
-    background: rgb(var(--postBgColor));
+    color: rgb(var(--color-text));
+    background: rgb(var(--color-post-bg));
     box-shadow:
-        0 -2px 0 0 rgb(var(--postBgColor)),
-        2px 0 0 0 rgb(var(--postBgColor)),
-        0 2px 0 0 rgb(var(--postBgColor)),
-        -2px 0 0 0 rgb(var(--postBgColor)),
-        0 0 0 2px rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
+        0 -2px 0 0 rgb(var(--color-post-bg)),
+        2px 0 0 0 rgb(var(--color-post-bg)),
+        0 2px 0 0 rgb(var(--color-post-bg)),
+        -2px 0 0 0 rgb(var(--color-post-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
 }
 
 body.has--boxshadow .tooltipster-content {
-    -webkit-filter: drop-shadow(3px 3px 0 rgb(var(--boxShadowsColor)));
-    filter: drop-shadow(3px 3px 0 rgb(var(--boxShadowsColor)));
+    -webkit-filter: drop-shadow(3px 3px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(3px 3px 0 rgb(var(--color-shadow)));
 }
 
 /* Utilities */

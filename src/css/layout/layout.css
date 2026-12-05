@@ -63,12 +63,12 @@ body[data-sidebar-position="right"] #sidebar {
     margin-bottom: 16px;
     width: 180px;
     height: 180px;
-    color: rgb(var(--sidebarImageTextColor));
+    color: rgb(var(--color-sidebar-ring-text));
 }
 
 body.has--boxshadow #sb-image {
-    -webkit-filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
-    filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
+    -webkit-filter: drop-shadow(2px 2px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(2px 2px 0 rgb(var(--color-shadow)));
 }
 
 .sbimage a {
@@ -80,7 +80,7 @@ body.has--boxshadow #sb-image {
     top: 0;
     left: 0;
     object-fit: cover;
-    background-color: rgb(var(--bordersColor));
+    background-color: rgb(var(--color-border));
 }
 
 #sb-image a.sbimage img {
@@ -104,12 +104,12 @@ body[data-shape="circle"] .sbimage img {
     width: 132px;
     height: 132px;
     border-radius: 50%;
-    border: 2px solid rgb(var(--bordersColor));
+    border: 2px solid rgb(var(--color-border));
 }
 
 svg#svg_heart_border {
-    fill: rgb(var(--bordersColor));
-    stroke: rgb(var(--bordersColor));
+    fill: rgb(var(--color-border));
+    stroke: rgb(var(--color-border));
     stroke-width: 4;
     pointer-events: none;
     position: absolute;
@@ -122,7 +122,7 @@ svg#svg_heart_border {
 
 svg#svg_heart_line,
 svg#svg_circle_line {
-    fill: rgb(var(--bordersColor));
+    fill: rgb(var(--color-border));
     stroke: none;
     pointer-events: none;
     position: absolute;
@@ -159,22 +159,22 @@ svg#svg_circle_border {
     min-width: 140px;
     max-width: 100%;
     padding: 4px;
-    background-color: rgb(var(--postBgColor));
+    background-color: rgb(var(--color-post-bg));
     box-shadow:
-        0 -2px 0 0 rgb(var(--postBgColor)),
-        2px 0 0 0 rgb(var(--postBgColor)),
-        0 2px 0 0 rgb(var(--postBgColor)),
-        -2px 0 0 0 rgb(var(--postBgColor)),
-        0 0 0 2px rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
+        0 -2px 0 0 rgb(var(--color-post-bg)),
+        2px 0 0 0 rgb(var(--color-post-bg)),
+        0 2px 0 0 rgb(var(--color-post-bg)),
+        -2px 0 0 0 rgb(var(--color-post-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
 }
 
 body.has--boxshadow #sb-title {
-    -webkit-filter: drop-shadow(6px 6px 0 rgb(var(--boxShadowsColor)));
-    filter: drop-shadow(6px 6px 0 rgb(var(--boxShadowsColor)));
+    -webkit-filter: drop-shadow(6px 6px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(6px 6px 0 rgb(var(--color-shadow)));
 }
 
 .title-text {
@@ -182,7 +182,7 @@ body.has--boxshadow #sb-title {
     padding: 0 4px;
     font-size: 13px;
     line-height: 1.3;
-    color: rgb(var(--sidebarBlogTitleColor));
+    color: rgb(var(--color-sidebar-title));
 }
 
 .title-text b {
@@ -209,18 +209,18 @@ body.has--boxshadow #sb-title {
     left: 2px;
     width: 6px;
     height: 6px;
-    background: rgb(var(--postBgColor));
+    background: rgb(var(--color-post-bg));
     box-shadow:
-        4px -4px 0 rgb(var(--postBgColor)),
-        2px -2px 0 rgb(var(--postBgColor)),
-        -2px 2px 0 rgb(var(--postBgColor)),
-        -4px 4px 0 rgb(var(--postBgColor)),
-        4px -2px 0 rgb(var(--bordersColor)),
-        2px 0 0 rgb(var(--bordersColor)),
-        0 2px 0 rgb(var(--bordersColor)),
-        -2px 4px 0 rgb(var(--bordersColor)),
-        -4px 6px 0 rgb(var(--bordersColor)),
-        -6px 8px 0 rgb(var(--bordersColor));
+        4px -4px 0 rgb(var(--color-post-bg)),
+        2px -2px 0 rgb(var(--color-post-bg)),
+        -2px 2px 0 rgb(var(--color-post-bg)),
+        -4px 4px 0 rgb(var(--color-post-bg)),
+        4px -2px 0 rgb(var(--color-border)),
+        2px 0 0 rgb(var(--color-border)),
+        0 2px 0 rgb(var(--color-border)),
+        -2px 4px 0 rgb(var(--color-border)),
+        -4px 6px 0 rgb(var(--color-border)),
+        -6px 8px 0 rgb(var(--color-border));
 }
 
 .title-tail:after {
@@ -230,7 +230,7 @@ body.has--boxshadow #sb-title {
     left: 0;
     width: 2px;
     height: 12px;
-    box-shadow: inset 2px 0 0 rgb(var(--bordersColor));
+    box-shadow: inset 2px 0 0 rgb(var(--color-border));
 }
 
 /* --- Sidebar Info Box, Toolbar & Search --- */
@@ -241,22 +241,22 @@ body.has--boxshadow #sb-title {
     margin-bottom: calc(14px + 16px);
     padding: 8px;
     width: 100%;
-    background-color: rgb(var(--accent1BgColor));
+    background-color: rgb(var(--color-accent-1-bg));
     box-shadow:
-        0 -2px 0 0 rgb(var(--accent1BgColor)),
-        2px 0 0 0 rgb(var(--accent1BgColor)),
-        0 2px 0 0 rgb(var(--accent1BgColor)),
-        -2px 0 0 0 rgb(var(--accent1BgColor)),
-        0 0 0 2px rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
+        0 -2px 0 0 rgb(var(--color-accent-1-bg)),
+        2px 0 0 0 rgb(var(--color-accent-1-bg)),
+        0 2px 0 0 rgb(var(--color-accent-1-bg)),
+        -2px 0 0 0 rgb(var(--color-accent-1-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
 }
 
 body.has--boxshadow #sb-infobox {
-    -webkit-filter: drop-shadow(6px 6px 0 rgb(var(--boxShadowsColor)));
-    filter: drop-shadow(6px 6px 0 rgb(var(--boxShadowsColor)));
+    -webkit-filter: drop-shadow(6px 6px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(6px 6px 0 rgb(var(--color-shadow)));
 }
 
 input#menutoggle {
@@ -294,9 +294,9 @@ input.searchquery {
     line-height: 20px;
     text-transform: lowercase;
     border-radius: 12px;
-    color: rgb(var(--accent2TextColor));
-    background-color: rgb(var(--accent2BgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    color: rgb(var(--color-accent-2-text));
+    background-color: rgb(var(--color-accent-2-bg));
+    border: 2px solid rgb(var(--color-border));
     transition: all 0.2s ease-in-out;
 }
 
@@ -307,7 +307,7 @@ input.searchquery::placeholder {
 
 input.searchquery:focus {
     border-color: transparent;
-    outline: 2px solid rgb(var(--accent2TextColor));
+    outline: 2px solid rgb(var(--color-accent-2-text));
     outline-offset: 1px;
 }
 
@@ -328,9 +328,9 @@ input.searchquery:focus::placeholder {
     line-height: 16px;
     text-decoration: none;
     border-radius: 50%;
-    color: rgb(var(--bordersColor));
-    background-color: rgb(var(--accent2BgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    color: rgb(var(--color-border));
+    background-color: rgb(var(--color-accent-2-bg));
+    border: 2px solid rgb(var(--color-border));
     transition: all 0.2s ease-in-out;
 }
 
@@ -352,9 +352,9 @@ input.searchquery:focus::placeholder {
 
 .ib-toolbar a:hover,
 .ib-toolbar label.menu_button:hover {
-    background-color: #bb86fc;
-    color: rgb(var(--boxShadowsColor));
-    border-color: #bb86fc;
+    background-color: rgb(var(--color-hover-bg));
+    color: rgb(var(--color-hover-text));
+    border-color: rgb(var(--color-hover-bg));
 }
 
 .ib-toolbar label.menu_button,
@@ -393,8 +393,8 @@ input#menutoggle:checked ~ .ib-toolbar label.menu_button .fi:last-child {
     max-height: 250px;
     margin-top: 10px;
     border-radius: 4px;
-    background-color: rgb(var(--postBgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    background-color: rgb(var(--color-post-bg));
+    border: 2px solid rgb(var(--color-border));
     opacity: 1;
 }
 
@@ -421,7 +421,7 @@ input#menutoggle:checked ~ #desc {
 
 /* Custom Bio Formatting */
 .bio-quote {
-    color: #bc97e6;
+    color: rgb(var(--color-bio-quote));
     font-style: italic;
     letter-spacing: 0.3px;
     display: block;
@@ -429,7 +429,7 @@ input#menutoggle:checked ~ #desc {
 }
 
 .bio-name {
-    color: #4dddfa;
+    color: rgb(var(--color-bio-name));
     font-weight: bold;
     font-size: 0.9em;
     text-transform: uppercase;
@@ -446,18 +446,18 @@ input#menutoggle:checked ~ #desc {
 }
 
 .bio-tags .punct {
-    color: #dcdcdc;
+    color: rgb(var(--color-text));
     opacity: 0.3;
     margin: 0 2px;
 }
 
 .bio-tags .tag {
-    color: #bb86fc;
+    color: rgb(var(--color-heading));
     transition: color 0.2s ease;
 }
 
 .bio-tags .tag:hover {
-    color: #e666c0;
+    color: rgb(var(--color-link));
 }
 
 /* Menu Closed / Open States */
@@ -490,15 +490,15 @@ input#menutoggle:checked ~ #menu {
     white-space: nowrap;
     text-decoration: none;
     border-radius: 24px;
-    color: rgb(var(--bordersColor));
-    background-color: rgb(var(--postBgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    color: rgb(var(--color-border));
+    background-color: rgb(var(--color-post-bg));
+    border: 2px solid rgb(var(--color-border));
 }
 
 #menu a:hover,
 #menu a:focus {
-    color: rgb(var(--linksColor));
-    background-color: rgb(var(--accent2BgColor));
+    color: rgb(var(--color-link));
+    background-color: rgb(var(--color-accent-2-bg));
 }
 
 #menu a:before,
@@ -509,7 +509,7 @@ input#menutoggle:checked ~ #menu {
     top: 7px;
     width: 10px;
     height: 10px;
-    background: rgb(var(--accent2TextColor));
+    background: rgb(var(--color-accent-2-text));
     -webkit-mask: var(--arrowSVG);
     mask: var(--arrowSVG);
 }
@@ -552,18 +552,18 @@ input#menutoggle:checked ~ #menu {
     margin-top: 0;
     border-radius: 0;
     border: none;
-    color: rgb(var(--accent1TextColor));
-    background-color: rgba(var(--accent2BgColor), 0.5);
+    color: rgb(var(--color-accent-1-text));
+    background-color: rgba(var(--color-accent-2-bg), 0.5);
     box-shadow:
-        0 -2px 0 0 rgb(var(--accent1BgColor)),
-        2px 0 0 0 rgb(var(--accent1BgColor)),
-        0 2px 0 0 rgb(var(--accent1BgColor)),
-        -2px 0 0 0 rgb(var(--accent1BgColor)),
-        0 0 0 2px rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
+        0 -2px 0 0 rgb(var(--color-accent-1-bg)),
+        2px 0 0 0 rgb(var(--color-accent-1-bg)),
+        0 2px 0 0 rgb(var(--color-accent-1-bg)),
+        -2px 0 0 0 rgb(var(--color-accent-1-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
     transition:
         transform 0.2s ease-in-out,
         background-color 0.2s ease,
@@ -589,18 +589,18 @@ input#menutoggle:checked ~ #menu {
 }
 
 #menu a.pixel-btn:hover {
-    color: rgb(var(--accent2TextColor));
-    background-color: rgb(var(--accent2BgColor));
+    color: rgb(var(--color-accent-2-text));
+    background-color: rgb(var(--color-accent-2-bg));
     box-shadow:
-        0 -2px 0 0 rgb(var(--accent2BgColor)),
-        2px 0 0 0 rgb(var(--accent2BgColor)),
-        0 2px 0 0 rgb(var(--accent2BgColor)),
-        -2px 0 0 0 rgb(var(--accent2BgColor)),
-        0 0 0 2px rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
+        0 -2px 0 0 rgb(var(--color-accent-2-bg)),
+        2px 0 0 0 rgb(var(--color-accent-2-bg)),
+        0 2px 0 0 rgb(var(--color-accent-2-bg)),
+        -2px 0 0 0 rgb(var(--color-accent-2-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
     transform: translateY(-4px);
 }
 
@@ -654,8 +654,8 @@ main {
 }
 
 body.has--boxshadow #sb-pagination {
-    -webkit-filter: drop-shadow(6px 6px 0 rgb(var(--boxShadowsColor)));
-    filter: drop-shadow(6px 6px 0 rgb(var(--boxShadowsColor)));
+    -webkit-filter: drop-shadow(6px 6px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(6px 6px 0 rgb(var(--color-shadow)));
 }
 
 body[data-pagination-display="clsc"] #sb-pagination {
@@ -670,17 +670,17 @@ body[data-pagination-display="clsc"] #sb-pagination {
     padding: 0 3px 4px 3px;
     width: 100%;
     height: 20px;
-    color: rgb(var(--accent2TextColor));
-    background-color: rgb(var(--accent2BgColor));
+    color: rgb(var(--color-accent-2-text));
+    background-color: rgb(var(--color-accent-2-bg));
     box-shadow:
-        0 -2px 0 rgb(var(--accent2BgColor)),
-        2px 0 0 rgb(var(--accent2BgColor)),
-        -2px 0 0 rgb(var(--accent2BgColor)),
-        2px -2px 0 rgb(var(--bordersColor)),
-        -2px -2px 0 rgb(var(--bordersColor)),
-        0 -4px 0 rgb(var(--bordersColor)),
-        4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 rgb(var(--bordersColor));
+        0 -2px 0 rgb(var(--color-accent-2-bg)),
+        2px 0 0 rgb(var(--color-accent-2-bg)),
+        -2px 0 0 rgb(var(--color-accent-2-bg)),
+        2px -2px 0 rgb(var(--color-border)),
+        -2px -2px 0 rgb(var(--color-border)),
+        0 -4px 0 rgb(var(--color-border)),
+        4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 rgb(var(--color-border));
 }
 
 .pg-head i {
@@ -697,18 +697,18 @@ body[data-pagination-display="clsc"] #sb-pagination {
     position: relative;
     width: 100%;
     padding: 12px;
-    background: rgb(var(--postBgColor));
+    background: rgb(var(--color-post-bg));
     box-shadow:
-        0 2px 0 rgb(var(--postBgColor)),
-        2px 0 0 rgb(var(--postBgColor)),
-        -2px 0 0 rgb(var(--postBgColor)),
-        -4px -2px 0 rgb(var(--bordersColor)),
-        4px -2px 0 rgb(var(--bordersColor)),
-        -2px 2px 0 rgb(var(--bordersColor)),
-        2px 2px 0 rgb(var(--bordersColor)),
-        0 4px 0 rgb(var(--bordersColor)),
-        4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 rgb(var(--bordersColor));
+        0 2px 0 rgb(var(--color-post-bg)),
+        2px 0 0 rgb(var(--color-post-bg)),
+        -2px 0 0 rgb(var(--color-post-bg)),
+        -4px -2px 0 rgb(var(--color-border)),
+        4px -2px 0 rgb(var(--color-border)),
+        -2px 2px 0 rgb(var(--color-border)),
+        2px 2px 0 rgb(var(--color-border)),
+        0 4px 0 rgb(var(--color-border)),
+        4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 rgb(var(--color-border));
 }
 
 .pg-message {
@@ -737,23 +737,23 @@ body[data-pagination-display="clsc"] #sb-pagination {
     text-overflow: ellipsis;
     text-decoration: none;
     border-radius: 2em;
-    color: rgba(var(--bordersColor), 0.6);
-    background: rgba(var(--accent2BgColor), 0.6);
-    border: 2px solid rgba(var(--bordersColor), 0.6);
+    color: rgba(var(--color-border), 0.6);
+    background: rgba(var(--color-accent-2-bg), 0.6);
+    border: 2px solid rgba(var(--color-border), 0.6);
     transition: all 0.2s ease-in-out;
 }
 
 .pg-select a.has--page {
     cursor: pointer;
-    color: rgb(var(--bordersColor));
-    background: rgba(var(--accent2BgColor), 1);
-    border-color: rgba(var(--bordersColor), 1);
+    color: rgb(var(--color-border));
+    background: rgba(var(--color-accent-2-bg), 1);
+    border-color: rgba(var(--color-border), 1);
 }
 
 .pg-select a:hover {
-    background-color: #bb86fc;
-    color: rgb(var(--boxShadowsColor));
-    border-color: #bb86fc;
+    background-color: rgb(var(--color-hover-bg));
+    color: rgb(var(--color-hover-text));
+    border-color: rgb(var(--color-hover-bg));
 }
 
 /* --- Classic Numbered Pagination --- */
@@ -781,36 +781,36 @@ body[data-pagination-display="mssg"] #mn-pagination {
     line-height: 24px;
     text-decoration: none;
     border-radius: 2em;
-    color: rgba(var(--accent2TextColor), 0.6);
-    background-color: rgba(var(--accent2BgColor), 0.6);
-    border: 2px solid rgba(var(--bordersColor), 0.6);
+    color: rgba(var(--color-accent-2-text), 0.6);
+    background-color: rgba(var(--color-accent-2-bg), 0.6);
+    border: 2px solid rgba(var(--color-border), 0.6);
     transition: all 0.2s ease-in-out;
 }
 
 body.has--boxshadow #mn-pagination a {
-    -webkit-filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
-    filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
+    -webkit-filter: drop-shadow(4px 4px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(4px 4px 0 rgb(var(--color-shadow)));
 }
 
 #mn-pagination a.has--page,
 #mn-pagination a.jump--page {
     cursor: pointer;
-    color: rgba(var(--accent2TextColor), 1);
-    background-color: rgba(var(--accent2BgColor), 1);
-    border-color: rgba(var(--bordersColor), 1);
+    color: rgba(var(--color-accent-2-text), 1);
+    background-color: rgba(var(--color-accent-2-bg), 1);
+    border-color: rgba(var(--color-border), 1);
 }
 
 #mn-pagination a.current--page {
     cursor: default;
-    color: rgb(var(--bodyTextColor));
-    background-color: rgb(var(--postBgColor));
-    border-color: rgb(var(--bordersColor));
+    color: rgb(var(--color-text));
+    background-color: rgb(var(--color-post-bg));
+    border-color: rgb(var(--color-border));
 }
 
 #mn-pagination a:hover {
-    background-color: #bb86fc;
-    color: rgb(var(--boxShadowsColor));
-    border-color: #bb86fc;
+    background-color: rgb(var(--color-hover-bg));
+    color: rgb(var(--color-hover-text));
+    border-color: rgb(var(--color-hover-bg));
 }
 
 #mn-pagination a i.fi {

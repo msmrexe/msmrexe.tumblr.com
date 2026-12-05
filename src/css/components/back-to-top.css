@@ -15,18 +15,18 @@
     opacity: 0;
     visibility: hidden;
     transition: all 0.2s ease-in-out;
-    color: rgb(var(--accent1TextColor));
-    background-color: rgb(var(--accent1BgColor));
+    color: rgb(var(--color-accent-1-text));
+    background-color: rgb(var(--color-accent-1-bg));
     box-shadow:
-        0 -2px 0 0 rgb(var(--accent1BgColor)),
-        2px 0 0 0 rgb(var(--accent1BgColor)),
-        0 2px 0 0 rgb(var(--accent1BgColor)),
-        -2px 0 0 0 rgb(var(--accent1BgColor)),
-        0 0 0 2px rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
+        0 -2px 0 0 rgb(var(--color-accent-1-bg)),
+        2px 0 0 0 rgb(var(--color-accent-1-bg)),
+        0 2px 0 0 rgb(var(--color-accent-1-bg)),
+        -2px 0 0 0 rgb(var(--color-accent-1-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
 }
 
 #back-to-top.is-visible {
@@ -35,18 +35,18 @@
 }
 
 #back-to-top:hover {
-    color: rgb(var(--boxShadowsColor));
-    background-color: #bb86fc;
+    color: rgb(var(--color-hover-text));
+    background-color: rgb(var(--color-hover-bg));
     box-shadow:
-        0 -2px 0 0 #bb86fc,
-        2px 0 0 0 #bb86fc,
-        0 2px 0 0 #bb86fc,
-        -2px 0 0 0 #bb86fc,
-        0 0 0 2px rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
+        0 -2px 0 0 rgb(var(--color-hover-bg)),
+        2px 0 0 0 rgb(var(--color-hover-bg)),
+        0 2px 0 0 rgb(var(--color-hover-bg)),
+        -2px 0 0 0 rgb(var(--color-hover-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
     transform: translateY(-4px);
 }
 
@@ -60,16 +60,16 @@
 }
 
 body.has--boxshadow #back-to-top {
-    -webkit-filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
-    filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
+    -webkit-filter: drop-shadow(4px 4px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(4px 4px 0 rgb(var(--color-shadow)));
 }
 
 body.has--boxshadow #back-to-top:hover {
-    -webkit-filter: drop-shadow(6px 8px 0 rgb(var(--boxShadowsColor)));
-    filter: drop-shadow(6px 8px 0 rgb(var(--boxShadowsColor)));
+    -webkit-filter: drop-shadow(6px 8px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(6px 8px 0 rgb(var(--color-shadow)));
 }
 
 body.has--boxshadow #back-to-top:active {
-    -webkit-filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
-    filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
+    -webkit-filter: drop-shadow(2px 2px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(2px 2px 0 rgb(var(--color-shadow)));
 }

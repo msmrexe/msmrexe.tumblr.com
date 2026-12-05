@@ -25,25 +25,25 @@
 @property --sb-grad-a {
     syntax: '<color>';
     inherits: true;
-    initial-value: rgba(187, 134, 252, 0.58);
+    initial-value: transparent;
 }
 
 @property --sb-grad-mid {
     syntax: '<color>';
     inherits: true;
-    initial-value: rgba(187, 134, 252, 0.78);
+    initial-value: transparent;
 }
 
 @property --sb-grad-b {
     syntax: '<color>';
     inherits: true;
-    initial-value: rgba(230, 102, 192, 0.65);
+    initial-value: transparent;
 }
 
 @property --sb-rail-color {
     syntax: '<color>';
     inherits: true;
-    initial-value: rgba(187, 134, 252, 0.16);
+    initial-value: transparent;
 }
 
 @property --sb-scan-pos {
@@ -58,11 +58,11 @@
 
 /* --- Primary Tier (Default / Full Page / Notes / Large Boxes) --- */
 html[data-custom-scrollbar="true"] {
-    --sb-gap-color: rgb(var(--backgroundColor));
-    --sb-grad-a: rgba(var(--scrollbarColor, var(--bordersColor)), 0.60);
-    --sb-grad-mid: rgba(var(--scrollbarColor, var(--bordersColor)), 0.80);
-    --sb-grad-b: rgba(var(--linksColor, var(--accent2TextColor)), 0.66);
-    --sb-rail-color: rgba(var(--scrollbarColor, var(--bordersColor)), 0.18);
+    --sb-gap-color: rgb(var(--color-bg));
+    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.60);
+    --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.80);
+    --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.66);
+    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.18);
     --sb-scan-pos: 50%;
     transition:
         --sb-grad-a 0.14s steps(3, end),
@@ -73,11 +73,11 @@ html[data-custom-scrollbar="true"] {
 
 html[data-custom-scrollbar="true"] .notes-wrapper,
 html[data-custom-scrollbar="true"] .sb-primary {
-    --sb-gap-color: rgb(var(--postBgColor));
-    --sb-grad-a: rgba(var(--scrollbarColor, var(--bordersColor)), 0.60);
-    --sb-grad-mid: rgba(var(--scrollbarColor, var(--bordersColor)), 0.80);
-    --sb-grad-b: rgba(var(--linksColor, var(--accent2TextColor)), 0.66);
-    --sb-rail-color: rgba(var(--scrollbarColor, var(--bordersColor)), 0.18);
+    --sb-gap-color: rgb(var(--color-post-bg));
+    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.60);
+    --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.80);
+    --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.66);
+    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.18);
     --sb-scan-pos: 50%;
     transition:
         --sb-grad-a 0.14s steps(3, end),
@@ -96,10 +96,10 @@ html[data-custom-scrollbar="true"] .notes-wrapper.is-sb-touch,
 html[data-custom-scrollbar="true"] .sb-primary:hover,
 html[data-custom-scrollbar="true"] .sb-primary.is-scrolling,
 html[data-custom-scrollbar="true"] .sb-primary.is-sb-touch {
-    --sb-grad-a: rgba(var(--scrollbarColor, var(--bordersColor)), 0.92);
-    --sb-grad-mid: rgba(var(--linksColor, var(--accent2TextColor)), 1);
-    --sb-grad-b: rgba(var(--scrollbarColor, var(--bordersColor)), 0.92);
-    --sb-rail-color: rgba(var(--scrollbarColor, var(--bordersColor)), 0.34);
+    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.92);
+    --sb-grad-mid: rgba(var(--color-link, var(--color-accent-2-text)), 1);
+    --sb-grad-b: rgba(var(--color-scrollbar, var(--color-border)), 0.92);
+    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.34);
 }
 
 /* Stepped CRT scan + subtle terminal flicker during scroll movement or touch */
@@ -120,10 +120,10 @@ html[data-custom-scrollbar="true"] .sb-primary.is-sb-touch {
 }
 
 @keyframes sb-terminal-flicker {
-    0%, 72%, 100% { --sb-grad-mid: rgba(var(--linksColor, var(--accent2TextColor)), 1); }
-    76%           { --sb-grad-mid: rgba(var(--scrollbarColor, var(--bordersColor)), 0.55); }
-    82%           { --sb-grad-mid: rgba(var(--linksColor, var(--accent2TextColor)), 0.95); }
-    88%           { --sb-grad-mid: rgba(var(--scrollbarColor, var(--bordersColor)), 0.70); }
+    0%, 72%, 100% { --sb-grad-mid: rgba(var(--color-link, var(--color-accent-2-text)), 1); }
+    76%           { --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.55); }
+    82%           { --sb-grad-mid: rgba(var(--color-link, var(--color-accent-2-text)), 0.95); }
+    88%           { --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.70); }
 }
 
 /* --- Slim Tier (Bio, Status Modal, Code Blocks & Compact Boxes) --- */
@@ -132,11 +132,11 @@ html[data-custom-scrollbar="true"] #status-modal .status-history-pane,
 html[data-custom-scrollbar="true"] #status-modal .status-post-body,
 html[data-custom-scrollbar="true"] pre,
 html[data-custom-scrollbar="true"] .sb-slim {
-    --sb-gap-color: rgb(var(--postBgColor));
-    --sb-grad-a: rgba(var(--scrollbarColor, var(--bordersColor)), 0.52);
-    --sb-grad-mid: rgba(var(--scrollbarColor, var(--bordersColor)), 0.65);
-    --sb-grad-b: rgba(var(--linksColor, var(--accent2TextColor)), 0.56);
-    --sb-rail-color: rgba(var(--scrollbarColor, var(--bordersColor)), 0.14);
+    --sb-gap-color: rgb(var(--color-post-bg));
+    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.52);
+    --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.65);
+    --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.56);
+    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.14);
     transition:
         --sb-grad-a 0.12s steps(3, end),
         --sb-grad-b 0.12s steps(3, end),
@@ -171,9 +171,9 @@ html[data-custom-scrollbar="true"] pre.is-sb-touch,
 html[data-custom-scrollbar="true"] .sb-slim:hover,
 html[data-custom-scrollbar="true"] .sb-slim.is-scrolling,
 html[data-custom-scrollbar="true"] .sb-slim.is-sb-touch {
-    --sb-grad-a: rgba(var(--scrollbarColor, var(--bordersColor)), 0.88);
-    --sb-grad-b: rgba(var(--linksColor, var(--accent2TextColor)), 0.94);
-    --sb-rail-color: rgba(var(--scrollbarColor, var(--bordersColor)), 0.28);
+    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.88);
+    --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.94);
+    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.28);
 }
 
 html[data-custom-scrollbar="true"] #sb-infobox #desc.is-scrolling,
@@ -190,8 +190,8 @@ html[data-custom-scrollbar="true"] .sb-slim.is-sb-touch {
 }
 
 @keyframes sb-slim-flicker {
-    0%, 78%, 100% { --sb-grad-b: rgba(var(--linksColor, var(--accent2TextColor)), 0.95); }
-    84%           { --sb-grad-b: rgba(var(--scrollbarColor, var(--bordersColor)), 0.65); }
+    0%, 78%, 100% { --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.95); }
+    84%           { --sb-grad-b: rgba(var(--color-scrollbar, var(--color-border)), 0.65); }
 }
 
 /* ========================================================
@@ -226,7 +226,7 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-button {
 /* Primary root (9px -> 4px transparent | 1px rail | 4px transparent) */
 html[data-custom-scrollbar="true"]::-webkit-scrollbar-track:vertical {
     margin: 0;
-    background-color: rgb(var(--backgroundColor));
+    background-color: rgb(var(--color-bg));
     background-image: linear-gradient(
         to right,
         transparent 4px,
@@ -238,7 +238,7 @@ html[data-custom-scrollbar="true"]::-webkit-scrollbar-track:vertical {
 
 html[data-custom-scrollbar="true"]::-webkit-scrollbar-track:horizontal {
     margin: 0;
-    background-color: rgb(var(--backgroundColor));
+    background-color: rgb(var(--color-bg));
     background-image: linear-gradient(
         to bottom,
         transparent 4px,
@@ -308,7 +308,7 @@ html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-track:horizontal 
 
 /* --- Corners --- */
 html[data-custom-scrollbar="true"]::-webkit-scrollbar-corner {
-    background-color: rgb(var(--backgroundColor));
+    background-color: rgb(var(--color-bg));
 }
 
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-corner {
@@ -334,8 +334,8 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical {
             to bottom,
             transparent 0,
             transparent 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 2px,
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 4px
         ),
         linear-gradient(
             180deg,
@@ -353,8 +353,8 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal {
             to right,
             transparent 0,
             transparent 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 2px,
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 4px
         ),
         linear-gradient(
             90deg,
@@ -401,13 +401,13 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical:hover {
             to bottom,
             transparent 0,
             transparent 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 2px,
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 4px
         ),
         linear-gradient(
             180deg,
-            rgba(var(--scrollbarColor, var(--bordersColor)), 0.95),
-            rgba(var(--linksColor, var(--accent2TextColor)), 1)
+            rgba(var(--color-scrollbar, var(--color-border)), 0.95),
+            rgba(var(--color-link, var(--color-accent-2-text)), 1)
         );
 }
 
@@ -418,13 +418,13 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal:hover {
             to right,
             transparent 0,
             transparent 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 2px,
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 4px
         ),
         linear-gradient(
             90deg,
-            rgba(var(--scrollbarColor, var(--bordersColor)), 0.95),
-            rgba(var(--linksColor, var(--accent2TextColor)), 1)
+            rgba(var(--color-scrollbar, var(--color-border)), 0.95),
+            rgba(var(--color-link, var(--color-accent-2-text)), 1)
         );
 }
 
@@ -435,13 +435,13 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical:active {
             to bottom,
             transparent 0,
             transparent 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 2px,
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 4px
         ),
         linear-gradient(
             180deg,
-            rgba(var(--linksColor, var(--accent2TextColor)), 1),
-            rgba(var(--scrollbarColor, var(--bordersColor)), 1)
+            rgba(var(--color-link, var(--color-accent-2-text)), 1),
+            rgba(var(--color-scrollbar, var(--color-border)), 1)
         );
 }
 
@@ -452,13 +452,13 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal:active {
             to right,
             transparent 0,
             transparent 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
-            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 2px,
+            var(--sb-gap-color, rgb(var(--color-post-bg))) 4px
         ),
         linear-gradient(
             90deg,
-            rgba(var(--linksColor, var(--accent2TextColor)), 1),
-            rgba(var(--scrollbarColor, var(--bordersColor)), 1)
+            rgba(var(--color-link, var(--color-accent-2-text)), 1),
+            rgba(var(--color-scrollbar, var(--color-border)), 1)
         );
 }
 
@@ -469,8 +469,8 @@ html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-thumb:vertical:hover,
 html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:vertical:hover {
     background-image: linear-gradient(
         180deg,
-        rgba(var(--scrollbarColor, var(--bordersColor)), 0.95),
-        rgba(var(--linksColor, var(--accent2TextColor)), 1)
+        rgba(var(--color-scrollbar, var(--color-border)), 0.95),
+        rgba(var(--color-link, var(--color-accent-2-text)), 1)
     );
 }
 
@@ -481,8 +481,8 @@ html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-thumb:horizontal:hover
 html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:horizontal:hover {
     background-image: linear-gradient(
         90deg,
-        rgba(var(--scrollbarColor, var(--bordersColor)), 0.95),
-        rgba(var(--linksColor, var(--accent2TextColor)), 1)
+        rgba(var(--color-scrollbar, var(--color-border)), 0.95),
+        rgba(var(--color-link, var(--color-accent-2-text)), 1)
     );
 }
 
@@ -494,7 +494,7 @@ html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:horizontal:
 @supports not selector(::-webkit-scrollbar) {
     html[data-custom-scrollbar="true"] {
         scrollbar-width: auto;
-        scrollbar-color: var(--sb-grad-a) rgb(var(--backgroundColor));
+        scrollbar-color: var(--sb-grad-a) rgb(var(--color-bg));
     }
 
     html[data-custom-scrollbar="true"] .notes-wrapper,

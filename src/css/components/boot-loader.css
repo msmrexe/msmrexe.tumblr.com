@@ -7,7 +7,7 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: rgb(var(--backgroundColor));
+    background-color: rgb(var(--color-bg));
     z-index: 999999;
     display: flex;
     justify-content: center;
@@ -24,13 +24,13 @@
     font-size: 14px;
     font-weight: bold;
     letter-spacing: 4px;
-    color: rgb(var(--accent2TextColor));
+    color: rgb(var(--color-accent-2-text));
     display: flex;
     align-items: center;
 }
 
 .boot-prompt {
-    color: rgb(var(--bordersColor));
+    color: rgb(var(--color-border));
     margin-right: 16px;
 }
 
@@ -51,7 +51,7 @@
     position: absolute;
     top: 0;
     left: 0;
-    color: rgb(var(--bordersColor));
+    color: rgb(var(--color-border));
     z-index: 2;
     animation:
         moveCursor 0.6s steps(12, end) forwards,
@@ -104,8 +104,8 @@
         to bottom,
         transparent,
         transparent 2px,
-        rgba(var(--bordersColor), 0.08) 2px,
-        rgba(var(--bordersColor), 0.08) 4px
+        rgba(var(--color-border), 0.08) 2px,
+        rgba(var(--color-border), 0.08) 4px
     );
     z-index: 0;
     pointer-events: none;
@@ -116,7 +116,7 @@
     position: absolute;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 10px;
-    color: rgb(var(--bordersColor));
+    color: rgb(var(--color-border));
     opacity: 0.5;
     z-index: 1;
     line-height: 1.6;
@@ -162,7 +162,7 @@
     left: 20px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 14px;
-    color: rgb(var(--bordersColor));
+    color: rgb(var(--color-border));
     z-index: 999998;
     opacity: 0;
     animation:

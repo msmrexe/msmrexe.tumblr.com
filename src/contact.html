@@ -35,33 +35,34 @@
             --monospaceFontFamily: 'Share Tech Mono', monospace;
             --textLinksDecoration: underline;
 
-            --backgroundColor: 7, 5, 22;          /* #070516 */
-            --bordersColor: 187, 134, 252;        /* #bb86fc */
-            --boxShadowsColor: 8, 6, 31;          /* #08061f */
-            --bodyTextColor: 220, 220, 220;       /* #dcdcdc */
-            --headingsColor: 187, 134, 252;       /* #bb86fc */
-            --linksColor: 230, 102, 192;          /* #e666c0 */
-            --linksHoverColor: 187, 134, 252;     /* #bb86fc */
-            --bulletPointsColor: 187, 134, 252;   /* #bb86fc */
-            --scrollbarColor: 187, 134, 252;      /* #bb86fc */
+            --color-bg: 7, 5, 22;                    /* #070516 */
+            --color-border: 187, 134, 252;           /* #bb86fc */
+            --color-shadow: 8, 6, 31;                /* #08061f */
+            --color-text: 220, 220, 220;             /* #dcdcdc */
+            --color-heading: 187, 134, 252;          /* #bb86fc */
+            --color-link: 230, 102, 192;             /* #e666c0 */
+            --color-link-hover: 187, 134, 252;       /* #bb86fc */
+            --color-bullet: 187, 134, 252;           /* #bb86fc */
+            --color-blockquote-border: 230, 102, 192;/* #e666c0 */
+            --color-selection-text: 255, 255, 255;   /* #ffffff */
+            --color-selection-bg: 49, 121, 180;      /* #3179b4 */
+            --color-scrollbar: 187, 134, 252;        /* #bb86fc */
 
-            --textSelectionColor: 255, 255, 255;  /* #ffffff */
-            --textSelectionBgColor: 49, 121, 180; /* #3179b4 */
+            --color-accent-1-bg: 29, 39, 103;        /* #1d2767 */
+            --color-accent-1-text: 187, 134, 252;    /* #bb86fc */
+            --color-accent-2-bg: 12, 10, 41;         /* #0c0a29 */
+            --color-accent-2-text: 230, 102, 192;    /* #e666c0 */
+            --color-hover-bg: 187, 134, 252;         /* #bb86fc */
+            --color-hover-text: 8, 6, 31;            /* #08061f */
 
-            --accent1BgColor: 29, 39, 103;        /* #1d2767 */
-            --accent1TextColor: 187, 134, 252;    /* #bb86fc */
-            --accent2BgColor: 12, 10, 41;         /* #0c0a29 */
-            --accent2TextColor: 230, 102, 192;    /* #e666c0 */
+            --color-post-bg: 12, 10, 41;             /* #0c0a29 */
+            --color-post-username-bg: 18, 15, 51;    /* #120f33 */
+            --color-post-username-text: 187, 134, 252;/* #bb86fc */
+            --color-post-pinned-bg: 12, 10, 41;      /* #0c0a29 */
+            --color-post-pinned-text: 187, 134, 252; /* #bb86fc */
 
-            --postBgColor: 12, 10, 41;            /* #0c0a29 */
-            --postUsernamesBgColor: 18, 15, 51;   /* #120f33 */
-            --postUsernamesTextColor: 187, 134, 252; /* #bb86fc */
-            --postPinnedLabelColor: 12, 10, 41;   /* #0c0a29 */
-            --postPinnedTextColor: 187, 134, 252; /* #bb86fc */
-            --blockquoteBordersColor: 230, 102, 192; /* #e666c0 */
-
-            --sidebarImageTextColor: 230, 102, 192;/* #e666c0 */
-            --sidebarBlogTitleColor: 230, 102, 192;/* #e666c0 */
+            --color-sidebar-title: 230, 102, 192;    /* #e666c0 */
+            --color-sidebar-ring-text: 230, 102, 192;/* #e666c0 */
 
             --bgImage: url('https://64.media.tumblr.com/936f4c6626f2b3cc31b795d111fb5f06/0406176e5a4be12b-e9/s2048x3072/1631bd1e9f02fb60df68f420c422931a692fa8ef.gif');
         }
@@ -143,9 +144,9 @@
                                         <h2 style="display: flex; align-items: center; gap: 8px;">
                                             <i class="fi fi-rr-terminal" style="font-size: 0.9em; margin-top: 3px;"></i> terminal.log
                                         </h2>
-                                        <p>Querying directories... <span style="color: rgb(var(--headingsColor));">Success.</span></p>
+                                        <p>Querying directories... <span style="color: rgb(var(--color-heading));">Success.</span></p>
                                         <p>Thank you for exploring my digital city. I thrive on swallowing new thoughts, so whether you want to share reflections on <b>my poetry, writing, and photography</b>, swap music playlists, or debate everything from <i>literature</i> and <i>psychology</i> to <i>history</i> and <i>geopolitics</i>, or of course discuss my field of AI—bring it on :)</p>
-                                        <p><span style="color: rgb(var(--accent2TextColor));">My interests are notoriously endless, so don’t be a stranger!</span> You can initiate a connection across any of the encrypted channels below.</p>
+                                        <p><span style="color: rgb(var(--color-accent-2-text));">My interests are notoriously endless, so don’t be a stranger!</span> You can initiate a connection across any of the encrypted channels below.</p>
                                     </div>
                                 </li>
                             </ul>
@@ -162,14 +163,14 @@
 
                                         <blockquote>
                                             <ul class="terminal-list">
-                                                <li><b style="color: rgb(var(--accent2TextColor));">Email:</b> Checked frequently. Though since it’s meant for long-form communication, I may take a bit of time to craft a proper response.</li>
-                                                <li><b style="color: rgb(var(--accent2TextColor));">Telegram:</b> Checked frequently. Since it’s more casual, I respond faster—unless I’m deeply busy.</li>
-                                                <li><b style="color: rgb(var(--accent2TextColor));">Discord:</b> Checked slightly less often than Telegram, but I respond quickly once I’m online.</li>
-                                                <li><b style="color: rgb(var(--accent2TextColor));">Tumblr:</b> Checked relatively well unless I’m busy. Feel free to friend me and send a message—I would love to find more friends here.</li>
-                                                <li><b style="color: rgb(var(--accent2TextColor));">Goodreads:</b> My digital bookshelf. I used to be highly active here; my library is currently a few years out of date, but my old reviews remain intact and I plan to resurrect it soon.</li>
-                                                <li><b style="color: rgb(var(--accent2TextColor));">Spotify:</b> Listening 24/7 (not even exaggerated). I craft playlists as book soundtracks and obsess over catching the perfect vibe. Check them out or share music! I never say no to new discoveries.</li>
-                                                <li><b style="color: rgb(var(--accent2TextColor));">Last.fm:</b> Connected directly to my Spotify. Useful if you want to stalk my listening history (hehe), friend me, or just share music.</li>
-                                                <li><b style="color: rgb(var(--accent2TextColor));">GitHub:</b> You obviously can’t send messages here, but if you want to find me for collaborative projects or see my work, this is the place.</li>
+                                                <li><b style="color: rgb(var(--color-accent-2-text));">Email:</b> Checked frequently. Though since it’s meant for long-form communication, I may take a bit of time to craft a proper response.</li>
+                                                <li><b style="color: rgb(var(--color-accent-2-text));">Telegram:</b> Checked frequently. Since it’s more casual, I respond faster—unless I’m deeply busy.</li>
+                                                <li><b style="color: rgb(var(--color-accent-2-text));">Discord:</b> Checked slightly less often than Telegram, but I respond quickly once I’m online.</li>
+                                                <li><b style="color: rgb(var(--color-accent-2-text));">Tumblr:</b> Checked relatively well unless I’m busy. Feel free to friend me and send a message—I would love to find more friends here.</li>
+                                                <li><b style="color: rgb(var(--color-accent-2-text));">Goodreads:</b> My digital bookshelf. I used to be highly active here; my library is currently a few years out of date, but my old reviews remain intact and I plan to resurrect it soon.</li>
+                                                <li><b style="color: rgb(var(--color-accent-2-text));">Spotify:</b> Listening 24/7 (not even exaggerated). I craft playlists as book soundtracks and obsess over catching the perfect vibe. Check them out or share music! I never say no to new discoveries.</li>
+                                                <li><b style="color: rgb(var(--color-accent-2-text));">Last.fm:</b> Connected directly to my Spotify. Useful if you want to stalk my listening history (hehe), friend me, or just share music.</li>
+                                                <li><b style="color: rgb(var(--color-accent-2-text));">GitHub:</b> You obviously can’t send messages here, but if you want to find me for collaborative projects or see my work, this is the place.</li>
                                             </ul>
                                         </blockquote>
                                     </div>

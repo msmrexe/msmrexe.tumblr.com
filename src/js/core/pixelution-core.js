@@ -17,9 +17,9 @@ export function initPixelutionCore() {
     };
 
     const bodyStyle = window.getComputedStyle(document.body);
-    const audioBgRgb = bodyStyle.getPropertyValue('--postAudioPlayerBgColor');
+    const audioBgRgb = bodyStyle.getPropertyValue('--color-post-audio-bg');
     const audioIframeStyles = {
-        background: 'rgba(0,0,0,0)',
+        background: 'transparent',
         color: 'rgb(' + audioBgRgb + ')',
     };
 
@@ -172,7 +172,7 @@ export function initPixelutionCore() {
                     .find('.audio-player')
                     .css(audioIframeStyles)
                     .find('.progress')
-                    .css({ background: 'rgba(0,0,0,0)' });
+                    .css({ background: 'transparent' });
                 $audioIframe.css({ opacity: '1' });
             });
         }

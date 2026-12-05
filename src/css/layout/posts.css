@@ -12,8 +12,8 @@
 }
 
 body.has--boxshadow .post {
-    -webkit-filter: drop-shadow(8px 8px 0 rgb(var(--boxShadowsColor)));
-    filter: drop-shadow(8px 8px 0 rgb(var(--boxShadowsColor)));
+    -webkit-filter: drop-shadow(8px 8px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(8px 8px 0 rgb(var(--color-shadow)));
 }
 
 /* --- Post Tabs (pure CSS radio buttons) --- */
@@ -43,8 +43,8 @@ input[name*="posttab_"] {
     position: relative;
     margin-left: 4px;
     padding: 4px 4px 0 4px;
-    --tabBgColor: rgb(var(--accent2BgColor));
-    color: rgb(var(--accent2TextColor));
+    --tab-bg: rgb(var(--color-accent-2-bg));
+    color: rgb(var(--color-accent-2-text));
     transition: all 0.2s ease-in-out;
 }
 
@@ -56,42 +56,42 @@ input[name*="posttab_"] {
     line-height: 18px;
     font-family: var(--monospaceFontFamily);
     font-size: calc(1em - 2px);
-    background: var(--tabBgColor);
+    background: var(--tab-bg);
     box-shadow:
-        2px 4px 0 var(--tabBgColor),
-        0 -2px 0 var(--tabBgColor),
-        2px 0 0 var(--tabBgColor),
-        -2px 0 0 var(--tabBgColor),
-        -4px 2px 0 var(--tabBgColor),
-        -6px 4px 0 var(--tabBgColor),
-        -8px 6px 0 var(--tabBgColor),
-        -10px 8px 0 var(--tabBgColor),
-        -12px 10px 0 var(--tabBgColor),
-        -14px 12px 0 var(--tabBgColor),
-        -16px 14px 0 var(--tabBgColor),
-        -18px 16px 0 var(--tabBgColor),
-        -20px 18px 0 var(--tabBgColor),
-        4px 0 0 rgb(var(--bordersColor)),
-        0 -4px 0 rgb(var(--bordersColor)),
-        2px -2px 0 rgb(var(--bordersColor)),
-        -2px -2px 0 rgb(var(--bordersColor)),
-        -4px 0 0 rgb(var(--bordersColor)),
-        -6px 2px 0 rgb(var(--bordersColor)),
-        -8px 4px 0 rgb(var(--bordersColor)),
-        -10px 6px 0 rgb(var(--bordersColor)),
-        -12px 8px 0 rgb(var(--bordersColor)),
-        -14px 10px 0 rgb(var(--bordersColor)),
-        -16px 12px 0 rgb(var(--bordersColor)),
-        -18px 14px 0 rgb(var(--bordersColor)),
-        -20px 16px 0 rgb(var(--bordersColor));
+        2px 4px 0 var(--tab-bg),
+        0 -2px 0 var(--tab-bg),
+        2px 0 0 var(--tab-bg),
+        -2px 0 0 var(--tab-bg),
+        -4px 2px 0 var(--tab-bg),
+        -6px 4px 0 var(--tab-bg),
+        -8px 6px 0 var(--tab-bg),
+        -10px 8px 0 var(--tab-bg),
+        -12px 10px 0 var(--tab-bg),
+        -14px 12px 0 var(--tab-bg),
+        -16px 14px 0 var(--tab-bg),
+        -18px 16px 0 var(--tab-bg),
+        -20px 18px 0 var(--tab-bg),
+        4px 0 0 rgb(var(--color-border)),
+        0 -4px 0 rgb(var(--color-border)),
+        2px -2px 0 rgb(var(--color-border)),
+        -2px -2px 0 rgb(var(--color-border)),
+        -4px 0 0 rgb(var(--color-border)),
+        -6px 2px 0 rgb(var(--color-border)),
+        -8px 4px 0 rgb(var(--color-border)),
+        -10px 6px 0 rgb(var(--color-border)),
+        -12px 8px 0 rgb(var(--color-border)),
+        -14px 10px 0 rgb(var(--color-border)),
+        -16px 12px 0 rgb(var(--color-border)),
+        -18px 14px 0 rgb(var(--color-border)),
+        -20px 16px 0 rgb(var(--color-border));
 }
 
 /* Active tab styling (works across all post IDs, fallback _0, and _contact) */
 input[id^="maintab_"]:checked ~ .tbutton-wrapper label.maintab_button,
 input[id^="infotab_"]:checked ~ .tbutton-wrapper label.infotab_button,
 input[id^="notetab_"]:checked ~ .tbutton-wrapper label.notetab_button {
-    --tabBgColor: rgb(var(--accent1BgColor));
-    color: rgb(var(--accent1TextColor));
+    --tab-bg: rgb(var(--color-accent-1-bg));
+    color: rgb(var(--color-accent-1-text));
     cursor: default;
     z-index: 5;
 }
@@ -106,31 +106,31 @@ input[id^="notetab_"]:checked ~ .tbody-wrapper .notetab-section {
 input[id^="maintab_"]:not(:checked) ~ .tbutton-wrapper label.maintab_button:hover,
 input[id^="infotab_"]:not(:checked) ~ .tbutton-wrapper label.infotab_button:hover,
 input[id^="notetab_"]:not(:checked) ~ .tbutton-wrapper label.notetab_button:hover {
-    --tabBgColor: #bb86fc;
-    color: rgb(var(--boxShadowsColor));
+    --tab-bg: rgb(var(--color-hover-bg));
+    color: rgb(var(--color-hover-text));
 }
 
 input[id^="maintab_"]:not(:checked) ~ .tbutton-wrapper label.maintab_button:hover span,
 input[id^="infotab_"]:not(:checked) ~ .tbutton-wrapper label.infotab_button:hover span,
 input[id^="notetab_"]:not(:checked) ~ .tbutton-wrapper label.notetab_button:hover span {
-    color: rgb(var(--boxShadowsColor));
+    color: rgb(var(--color-hover-text));
 }
 
 /* --- Pinned Post Minimize / Expand Tab --- */
 .pinned-toggle-tab {
     margin-right: auto !important;
     margin-left: 4px !important;
-    --tabBgColor: rgb(var(--accent2BgColor));
+    --tab-bg: rgb(var(--color-accent-2-bg));
     transition: all 0.2s ease-in-out;
 }
 
 .pinned-toggle-tab:hover {
-    --tabBgColor: #bb86fc !important;
-    color: rgb(var(--boxShadowsColor)) !important;
+    --tab-bg: rgb(var(--color-hover-bg)) !important;
+    color: rgb(var(--color-hover-text)) !important;
 }
 
 .pinned-toggle-tab:hover span {
-    color: rgb(var(--boxShadowsColor)) !important;
+    color: rgb(var(--color-hover-text)) !important;
 }
 
 .pinned-toggle-tab span {
@@ -139,32 +139,32 @@ input[id^="notetab_"]:not(:checked) ~ .tbutton-wrapper label.notetab_button:hove
     gap: 6px !important;
     padding: 0 12px 0 20px !important;
     box-shadow:
-        -2px 4px 0 var(--tabBgColor),
-        0 -2px 0 var(--tabBgColor),
-        -2px 0 0 var(--tabBgColor),
-        2px 0 0 var(--tabBgColor),
-        4px 2px 0 var(--tabBgColor),
-        6px 4px 0 var(--tabBgColor),
-        8px 6px 0 var(--tabBgColor),
-        10px 8px 0 var(--tabBgColor),
-        12px 10px 0 var(--tabBgColor),
-        14px 12px 0 var(--tabBgColor),
-        16px 14px 0 var(--tabBgColor),
-        18px 16px 0 var(--tabBgColor),
-        20px 18px 0 var(--tabBgColor),
-        -4px 0 0 rgb(var(--bordersColor)),
-        0 -4px 0 rgb(var(--bordersColor)),
-        -2px -2px 0 rgb(var(--bordersColor)),
-        2px -2px 0 rgb(var(--bordersColor)),
-        4px 0 0 rgb(var(--bordersColor)),
-        6px 2px 0 rgb(var(--bordersColor)),
-        8px 4px 0 rgb(var(--bordersColor)),
-        10px 6px 0 rgb(var(--bordersColor)),
-        12px 8px 0 rgb(var(--bordersColor)),
-        14px 10px 0 rgb(var(--bordersColor)),
-        16px 12px 0 rgb(var(--bordersColor)),
-        18px 14px 0 rgb(var(--bordersColor)),
-        20px 16px 0 rgb(var(--bordersColor)) !important;
+        -2px 4px 0 var(--tab-bg),
+        0 -2px 0 var(--tab-bg),
+        -2px 0 0 var(--tab-bg),
+        2px 0 0 var(--tab-bg),
+        4px 2px 0 var(--tab-bg),
+        6px 4px 0 var(--tab-bg),
+        8px 6px 0 var(--tab-bg),
+        10px 8px 0 var(--tab-bg),
+        12px 10px 0 var(--tab-bg),
+        14px 12px 0 var(--tab-bg),
+        16px 14px 0 var(--tab-bg),
+        18px 16px 0 var(--tab-bg),
+        20px 18px 0 var(--tab-bg),
+        -4px 0 0 rgb(var(--color-border)),
+        0 -4px 0 rgb(var(--color-border)),
+        -2px -2px 0 rgb(var(--color-border)),
+        2px -2px 0 rgb(var(--color-border)),
+        4px 0 0 rgb(var(--color-border)),
+        6px 2px 0 rgb(var(--color-border)),
+        8px 4px 0 rgb(var(--color-border)),
+        10px 6px 0 rgb(var(--color-border)),
+        12px 8px 0 rgb(var(--color-border)),
+        14px 10px 0 rgb(var(--color-border)),
+        16px 12px 0 rgb(var(--color-border)),
+        18px 14px 0 rgb(var(--color-border)),
+        20px 16px 0 rgb(var(--color-border)) !important;
 }
 
 .pinned-toggle-tab span i {
@@ -220,19 +220,19 @@ article.post.is-minimized .tbody-wrapper {
 .tbody-wrapper {
     position: relative;
     padding: 8px;
-    background-color: rgb(var(--accent1BgColor));
+    background-color: rgb(var(--color-accent-1-bg));
     box-shadow:
-        2px -2px 0 0 rgb(var(--accent1BgColor)),
-        0 -2px 0 0 rgb(var(--accent1BgColor)),
-        2px 0 0 0 rgb(var(--accent1BgColor)),
-        0 2px 0 0 rgb(var(--accent1BgColor)),
-        -2px 0 0 0 rgb(var(--accent1BgColor)),
-        0 0 0 2px rgb(var(--bordersColor)),
-        4px -4px 0 0 rgb(var(--bordersColor)),
-        0 -4px 0 0 rgb(var(--bordersColor)),
-        4px 0 0 0 rgb(var(--bordersColor)),
-        0 4px 0 0 rgb(var(--bordersColor)),
-        -4px 0 0 0 rgb(var(--bordersColor));
+        2px -2px 0 0 rgb(var(--color-accent-1-bg)),
+        0 -2px 0 0 rgb(var(--color-accent-1-bg)),
+        2px 0 0 0 rgb(var(--color-accent-1-bg)),
+        0 2px 0 0 rgb(var(--color-accent-1-bg)),
+        -2px 0 0 0 rgb(var(--color-accent-1-bg)),
+        0 0 0 2px rgb(var(--color-border)),
+        4px -4px 0 0 rgb(var(--color-border)),
+        0 -4px 0 0 rgb(var(--color-border)),
+        4px 0 0 0 rgb(var(--color-border)),
+        0 4px 0 0 rgb(var(--color-border)),
+        -4px 0 0 0 rgb(var(--color-border));
 }
 
 .maintab-section,
@@ -268,8 +268,8 @@ li.trail-content-answer {
     margin: 0;
     padding: 0;
     border-radius: 4px;
-    background-color: rgb(var(--postBgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    background-color: rgb(var(--color-post-bg));
+    border: 2px solid rgb(var(--color-border));
 }
 
 li.trail-attribution + li.trail-content {
@@ -294,7 +294,7 @@ body[data-shape="heart"] .attr-author-portrait:before {
     left: 0;
     width: 24px;
     height: 24px;
-    background-color: rgb(var(--bordersColor));
+    background-color: rgb(var(--color-border));
     -webkit-mask: var(--heartPortraitBorderSVG);
     mask: var(--heartPortraitBorderSVG);
 }
@@ -319,15 +319,15 @@ body[data-shape="heart"] .attr-author-portrait img {
     margin: 2px;
     width: 16px;
     height: 16px;
-    background-color: rgb(var(--bordersColor));
+    background-color: rgb(var(--color-border));
     -webkit-mask: var(--heartPortraitIconSVG);
     mask: var(--heartPortraitIconSVG);
 }
 
 body[data-shape="circle"] .attr-author-portrait img {
     border-radius: 25%;
-    background-color: rgb(var(--bordersColor));
-    border: 2px solid rgb(var(--bordersColor));
+    background-color: rgb(var(--color-border));
+    border: 2px solid rgb(var(--color-border));
 }
 
 .attr-author-name {
@@ -342,9 +342,9 @@ body[data-shape="circle"] .attr-author-portrait img {
     text-overflow: ellipsis;
     white-space: nowrap;
     border-radius: 2em;
-    color: rgb(var(--postUsernamesTextColor));
-    background-color: rgb(var(--postUsernamesBgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    color: rgb(var(--color-post-username-text));
+    background-color: rgb(var(--color-post-username-bg));
+    border: 2px solid rgb(var(--color-border));
     transition: all 0.2s ease-in-out;
 }
 
@@ -359,13 +359,13 @@ body[data-shape="circle"] .attr-author-portrait img {
 
 .attr-author-name:hover,
 .post-tumblelog-name:hover {
-    background-color: #bb86fc !important;
-    border-color: #bb86fc !important;
+    background-color: rgb(var(--color-hover-bg)) !important;
+    border-color: rgb(var(--color-hover-bg)) !important;
 }
 
 .attr-author-name:hover a,
 .post-tumblelog-name:hover {
-    color: rgb(var(--boxShadowsColor)) !important;
+    color: rgb(var(--color-hover-text)) !important;
 }
 
 .attr-pinned {
@@ -379,9 +379,9 @@ body[data-shape="circle"] .attr-author-portrait img {
     font-family: var(--monospaceFontFamily);
     font-size: calc(1em - 1px);
     border-radius: 2em 0 0 2em;
-    color: rgb(var(--postPinnedTextColor));
-    background-color: rgb(var(--postPinnedLabelColor));
-    border: 2px solid rgb(var(--bordersColor));
+    color: rgb(var(--color-post-pinned-text));
+    background-color: rgb(var(--color-post-pinned-bg));
+    border: 2px solid rgb(var(--color-border));
 }
 
 .attr-pinned i.fi {
@@ -567,14 +567,14 @@ p.tmblr-attribution {
 .entry .tmblr-attribution a,
 .entry .post-attribution a,
 .entry a.tumblr_blog {
-    color: rgb(var(--linksColor)) !important;
+    color: rgb(var(--color-link)) !important;
     text-decoration: none !important;
 }
 
 .entry .tmblr-attribution a:hover,
 .entry .post-attribution a:hover,
 .entry a.tumblr_blog:hover {
-    color: rgb(var(--linksHoverColor)) !important;
+    color: rgb(var(--color-link-hover)) !important;
 }
 
 /* --- NPF Post Formats --- */
@@ -591,9 +591,9 @@ a.read_more {
     text-decoration: none;
     text-align: center;
     border-radius: 2em;
-    color: rgb(var(--accent2TextColor));
-    background: rgb(var(--accent2BgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    color: rgb(var(--color-accent-2-text));
+    background: rgb(var(--color-accent-2-bg));
+    border: 2px solid rgb(var(--color-border));
 }
 
 .npf_quirky {
@@ -602,21 +602,21 @@ a.read_more {
 
 .poll-post .poll-question {
     font-size: 1.45em !important;
-    color: rgb(var(--headingsColor));
+    color: rgb(var(--color-heading));
 }
 
 .poll-post a.poll-row {
     font-size: inherit !important;
     font-weight: normal !important;
-    color: rgb(var(--postPollTextColor)) !important;
-    background-color: rgb(var(--postPollBgColor)) !important;
+    color: rgb(var(--color-post-poll-text)) !important;
+    background-color: rgb(var(--color-post-poll-bg)) !important;
 }
 
 p.npf_quote {
     font-family: Georgia, Times, 'Times New Roman', serif;
     font-size: 1.36em !important;
     font-style: italic;
-    color: rgb(var(--headingsColor));
+    color: rgb(var(--color-heading));
 }
 
 p.npf_quote:before,
@@ -648,7 +648,7 @@ div.npf-link-block {
     justify-content: center;
     margin: 12px 0 !important;
     border-radius: 4px !important;
-    border: 1px solid rgba(var(--postLinksOverlayColor), 0.12) !important;
+    border: 1px solid rgba(var(--color-post-link-overlay-bg), 0.12) !important;
 }
 
 div.npf-link-block > a {
@@ -667,7 +667,7 @@ div.npf-link-block .poster {
     background-repeat: no-repeat;
     background-size: cover;
     background-clip: content-box;
-    border-bottom: 1px solid rgba(var(--postLinksOverlayColor), 0.12) !important;
+    border-bottom: 1px solid rgba(var(--color-post-link-overlay-bg), 0.12) !important;
 }
 
 div.npf-link-block .poster:before {
@@ -677,7 +677,7 @@ div.npf-link-block .poster:before {
     opacity: 0.4;
     width: 100%;
     height: 100%;
-    background: rgb(var(--postLinksOverlayColor)) !important;
+    background: rgb(var(--color-post-link-overlay-bg)) !important;
 }
 
 div.npf-link-block .title {
@@ -695,7 +695,7 @@ div.npf-link-block .poster .title {
     padding: 0 !important;
     font-weight: 400;
     text-align: center;
-    color: rgb(var(--postLinksOverlayTextColor)) !important;
+    color: rgb(var(--color-post-link-overlay-text)) !important;
 }
 
 div.npf-link-block.no-poster .title {
@@ -744,7 +744,7 @@ p.npf_chat {
     padding: 0 60px 0 24px;
     height: 60px;
     border-radius: 30px;
-    background-color: rgb(var(--postAudioPlayerBgColor));
+    background-color: rgb(var(--color-post-audio-bg));
 }
 
 .audio-caption.processed {
@@ -770,7 +770,7 @@ p.npf_chat {
     width: 100%;
     height: 100%;
     border-radius: inherit;
-    background-color: rgba(var(--postAudioPlayerBgColor), 0.88);
+    background-color: rgba(var(--color-post-audio-bg), 0.88);
 }
 
 .audioinfo,
@@ -783,7 +783,7 @@ p.npf_chat {
     padding: 0 !important;
     height: inherit;
     font-family: var(--monospaceFontFamily);
-    color: rgb(var(--postAudioPlayerTextColor));
+    color: rgb(var(--color-post-audio-text));
 }
 
 .trackname,
@@ -816,8 +816,8 @@ img.album-cover {
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    background-color: rgb(var(--postAudioPlayerBgColor));
-    border: 4px solid rgb(var(--postAudioPlayerBgColor));
+    background-color: rgb(var(--color-post-audio-bg));
+    border: 4px solid rgb(var(--color-post-audio-bg));
     object-fit: cover;
 }
 
@@ -830,12 +830,12 @@ img.album-cover {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    color: rgb(var(--postAudioPlayerBgColor));
-    background-color: rgb(var(--postAudioPlayerTextColor));
+    color: rgb(var(--color-post-audio-bg));
+    background-color: rgb(var(--color-post-audio-text));
 }
 
 .nativebutton {
-    border: 4px solid rgb(var(--postAudioPlayerTextColor));
+    border: 4px solid rgb(var(--color-post-audio-text));
 }
 
 .audio_player {
@@ -881,8 +881,8 @@ li.trail-content-answer {
     width: 38px;
     height: 38px;
     border-radius: 4px;
-    background-color: rgb(var(--postUsernamesBgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    background-color: rgb(var(--color-post-username-bg));
+    border: 2px solid rgb(var(--color-border));
 }
 
 body[data-shape="heart"] .answer-author-portrait:before {
@@ -893,7 +893,7 @@ body[data-shape="heart"] .answer-author-portrait:before {
     left: 0;
     width: 24px;
     height: 24px;
-    background-color: rgb(var(--bordersColor));
+    background-color: rgb(var(--color-border));
     -webkit-mask: var(--heartPortraitBorderSVG);
     mask: var(--heartPortraitBorderSVG);
 }
@@ -902,7 +902,7 @@ body[data-shape="heart"] .answer-author-portrait img {
     margin: 9px;
     width: 16px;
     height: 16px;
-    background-color: rgb(var(--bordersColor));
+    background-color: rgb(var(--color-border));
     -webkit-mask: var(--heartPortraitIconSVG);
     mask: var(--heartPortraitIconSVG);
 }
@@ -912,8 +912,8 @@ body[data-shape="circle"] .answer-author-portrait img {
     width: 20px;
     height: 20px;
     border-radius: 25%;
-    background-color: rgb(var(--bordersColor));
-    border: 2px solid rgb(var(--bordersColor));
+    background-color: rgb(var(--color-border));
+    border: 2px solid rgb(var(--color-border));
 }
 
 .answer-arrow {
@@ -932,14 +932,14 @@ body[data-shape="circle"] .answer-author-portrait img {
     right: -2px;
     width: 6px;
     height: 6px;
-    background: rgb(var(--postUsernamesBgColor));
+    background: rgb(var(--color-post-username-bg));
     box-shadow:
-        4px 0 0 2px rgb(var(--postUsernamesBgColor)),
-        -4px 0 0 -2px rgb(var(--postUsernamesBgColor)),
-        -6px 0 0 -2px rgb(var(--bordersColor)),
-        -2px 0 0 0 rgb(var(--bordersColor)),
-        2px 0 0 2px rgb(var(--bordersColor)),
-        6px 0 0 4px rgb(var(--bordersColor));
+        4px 0 0 2px rgb(var(--color-post-username-bg)),
+        -4px 0 0 -2px rgb(var(--color-post-username-bg)),
+        -6px 0 0 -2px rgb(var(--color-border)),
+        -2px 0 0 0 rgb(var(--color-border)),
+        2px 0 0 2px rgb(var(--color-border)),
+        6px 0 0 4px rgb(var(--color-border));
 }
 
 .answer-arrow:after {
@@ -949,7 +949,7 @@ body[data-shape="circle"] .answer-author-portrait img {
     right: 0;
     width: 6px;
     height: 2px;
-    background: rgb(var(--postUsernamesBgColor));
+    background: rgb(var(--color-post-username-bg));
 }
 
 .answer-username {
@@ -964,9 +964,9 @@ body[data-shape="circle"] .answer-author-portrait img {
     text-overflow: ellipsis;
     white-space: nowrap;
     border-radius: 2px 2px 0 0;
-    color: rgb(var(--postUsernamesTextColor));
-    background-color: rgb(var(--postUsernamesBgColor));
-    border-bottom: 2px solid rgb(var(--bordersColor));
+    color: rgb(var(--color-post-username-text));
+    background-color: rgb(var(--color-post-username-bg));
+    border-bottom: 2px solid rgb(var(--color-border));
 }
 
 .answer-username a {
@@ -985,8 +985,8 @@ ul.info-block > li {
     margin-top: 4px;
     line-height: 1.2;
     border-radius: 4px;
-    background: rgb(var(--postBgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    background: rgb(var(--color-post-bg));
+    border: 2px solid rgb(var(--color-border));
 }
 
 ul.info-block > li:first-child {
@@ -1005,9 +1005,9 @@ ul.info-block > li:first-child {
     width: 120px;
     white-space: nowrap;
     text-overflow: ellipsis;
-    color: rgb(var(--accent2TextColor));
-    background-color: rgb(var(--accent2BgColor));
-    border-right: 2px solid rgb(var(--bordersColor));
+    color: rgb(var(--color-accent-2-text));
+    background-color: rgb(var(--color-accent-2-bg));
+    border-right: 2px solid rgb(var(--color-border));
 }
 
 .info-label span {
@@ -1047,8 +1047,8 @@ body[data-body-font-family="Ubuntu Mono"] .tags a {
     max-height: 344px;
     margin: 0;
     border-radius: 4px;
-    background: rgb(var(--postBgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    background: rgb(var(--color-post-bg));
+    border: 2px solid rgb(var(--color-border));
 }
 
 ol.notes {
@@ -1087,7 +1087,7 @@ body[data-shape="heart"] .avatar_frame:before {
     left: 0;
     width: 24px;
     height: 24px;
-    background-color: rgb(var(--bordersColor));
+    background-color: rgb(var(--color-border));
     -webkit-mask: var(--heartPortraitBorderSVG);
     mask: var(--heartPortraitBorderSVG);
     -webkit-transform: scale(0.8, 0.8);
@@ -1104,7 +1104,7 @@ ol.notes img.avatar {
 body[data-shape="heart"] ol.notes img.avatar {
     width: 16px;
     height: 16px;
-    background-color: rgb(var(--bordersColor));
+    background-color: rgb(var(--color-border));
     -webkit-mask: var(--heartPortraitIconSVG);
     mask: var(--heartPortraitIconSVG);
     -webkit-transform: scale(0.76, 0.76);
@@ -1113,8 +1113,8 @@ body[data-shape="heart"] ol.notes img.avatar {
 
 body[data-shape="circle"] ol.notes img.avatar {
     border-radius: 50%;
-    background-color: rgb(var(--bordersColor));
-    border: 2px solid rgb(var(--bordersColor));
+    background-color: rgb(var(--color-border));
+    border: 2px solid rgb(var(--color-border));
 }
 
 ol.notes .action a,
@@ -1169,9 +1169,9 @@ li.lk_button > span {
     text-overflow: ellipsis;
     text-decoration: none;
     border-radius: inherit;
-    color: rgb(var(--accent2TextColor));
-    background: rgb(var(--accent2BgColor));
-    border: 2px solid rgb(var(--bordersColor));
+    color: rgb(var(--color-accent-2-text));
+    background: rgb(var(--color-accent-2-bg));
+    border: 2px solid rgb(var(--color-border));
 }
 
 .permalink a,
@@ -1183,9 +1183,9 @@ li.lk_button > span {
 .permalink a:hover,
 .permalink label:hover,
 .permalink .lk_button:hover span {
-    background-color: #bb86fc !important;
-    color: rgb(var(--boxShadowsColor)) !important;
-    border-color: #bb86fc !important;
+    background-color: rgb(var(--color-hover-bg)) !important;
+    color: rgb(var(--color-hover-text)) !important;
+    border-color: rgb(var(--color-hover-bg)) !important;
 }
 
 li.lk_button .like_button {
