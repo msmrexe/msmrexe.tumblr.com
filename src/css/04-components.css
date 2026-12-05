@@ -1,0 +1,816 @@
+/*
+ * Custom Components: status.exe, Status Modal (logs.bat), Back-to-Top,
+ * Glitch Boot Loader & Custom Message Helpers
+ * --------------------------------------------------------------------
+ * Authored by Maryam Rezaee (https://maryamrezaee.me)
+ */
+
+/* ========================================================
+   1. STATUS.EXE SIDEBAR WIDGET
+   ======================================================== */
+#sb-status-wrapper {
+    display: block;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+#status-toggle:checked ~ #sb-status {
+    display: none !important;
+}
+
+body.has--boxshadow #sb-status {
+    -webkit-filter: drop-shadow(6px 6px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(6px 6px 0 rgb(var(--boxShadowsColor)));
+}
+
+.status-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+    height: 20px;
+    color: rgb(var(--accent2TextColor));
+    background-color: rgb(var(--accent2BgColor));
+    box-shadow:
+        0 -2px 0 rgb(var(--accent2BgColor)),
+        2px 0 0 rgb(var(--accent2BgColor)),
+        -2px 0 0 rgb(var(--accent2BgColor)),
+        2px -2px 0 rgb(var(--bordersColor)),
+        -2px -2px 0 rgb(var(--bordersColor)),
+        0 -4px 0 rgb(var(--bordersColor)),
+        4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 rgb(var(--bordersColor));
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 2px);
+    text-transform: lowercase;
+}
+
+.status-title,
+.status-close {
+    transform: translateY(-2px);
+}
+
+.status-close {
+    cursor: pointer;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.status-close i {
+    font-size: 6px;
+    display: block;
+    margin-right: 2px;
+}
+
+.status-close:hover {
+    color: #bb86fc;
+}
+
+.status-body {
+    position: relative;
+    padding: 8px 6px 6px 6px;
+    background: rgb(var(--postBgColor));
+    box-shadow:
+        0 2px 0 rgb(var(--postBgColor)),
+        2px 0 0 rgb(var(--postBgColor)),
+        -2px 0 0 rgb(var(--postBgColor)),
+        -4px -2px 0 rgb(var(--bordersColor)),
+        4px -2px 0 rgb(var(--bordersColor)),
+        -2px 2px 0 rgb(var(--bordersColor)),
+        2px 2px 0 rgb(var(--bordersColor)),
+        0 4px 0 rgb(var(--bordersColor)),
+        4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 rgb(var(--bordersColor));
+}
+
+.status-capsule {
+    position: relative;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid rgb(var(--bordersColor));
+    background: rgb(var(--accent2BgColor));
+    overflow: hidden;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.status-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    background-image:
+        repeating-linear-gradient(
+            to right,
+            transparent,
+            transparent 4px,
+            rgb(var(--accent2BgColor)) 4px,
+            rgb(var(--accent2BgColor)) 6px
+        ),
+        linear-gradient(
+            to right,
+            color-mix(in srgb, rgb(var(--accent2TextColor)), black 60%),
+            rgba(var(--accent2TextColor), 0.9)
+        );
+    z-index: 1;
+}
+
+.status-fill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    background-color: rgb(var(--accent2BgColor));
+    box-shadow: inset 2px 0 0 color-mix(in srgb, rgb(var(--accent2TextColor)), black 50%);
+    border-radius: 0 4px 4px 0;
+    transform-origin: right center;
+    will-change: transform;
+    animation: arcade-load 10s steps(50, end) infinite;
+}
+
+.status-text-marquee {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    padding-left: 100%;
+    white-space: nowrap;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 2px);
+    color: rgb(var(--accent2TextColor));
+    line-height: 16px;
+    top: -0.5px;
+    animation: sync-text 10s linear infinite;
+}
+
+.status-text-marquee::after {
+    content: " \2588";
+    animation: arcade-blink 1s step-end infinite;
+}
+
+@keyframes sync-text {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+}
+
+@keyframes arcade-load {
+    0%   { transform: scaleX(1); }
+    85%  { transform: scaleX(0); }
+    100% { transform: scaleX(0); }
+}
+
+@keyframes arcade-blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
+}
+
+#sb-status.is-paused .status-fill::after,
+#sb-status.is-paused .status-text-marquee,
+#sb-status.is-paused .status-text-marquee::after {
+    animation-play-state: paused !important;
+}
+
+/* ========================================================
+   2. STATUS POP-UP MODAL & LOGS.BAT TIMELINE
+   ======================================================== */
+#status-modal {
+    position: fixed;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 375px;
+    max-width: 90vw;
+    z-index: 10000;
+    -webkit-filter: drop-shadow(6px 6px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(6px 6px 0 rgb(var(--boxShadowsColor)));
+}
+
+#status-modal.hidden {
+    display: none !important;
+}
+
+.modal-drag-handle {
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.modal-drag-handle:active {
+    cursor: grabbing;
+}
+
+#status-modal .modal-inner-body {
+    background-color: rgb(var(--accent2BgColor)) !important;
+    padding: 12px !important;
+}
+
+/* Thin custom scrollbar inside the modal */
+#status-modal ::-webkit-scrollbar {
+    width: 3px;
+}
+
+#status-modal ::-webkit-scrollbar-track,
+#status-modal ::-webkit-scrollbar-corner {
+    background-color: transparent !important;
+    margin: 2px 0;
+}
+
+#status-modal ::-webkit-scrollbar-thumb {
+    background-color: rgba(var(--bordersColor), 0.9);
+    border-radius: 4px;
+}
+
+/* Modal header navigation links (back / access logs) */
+#modal-back-btn,
+#header-btn-access-logs {
+    cursor: pointer;
+    color: rgba(var(--accent2TextColor), 0.7);
+    white-space: nowrap !important;
+    flex-shrink: 0;
+    transition: color 0.2s ease, opacity 0.2s ease;
+    animation: terminal-flicker 1s infinite;
+}
+
+#modal-back-btn i,
+#header-btn-access-logs i {
+    font-size: 7px !important;
+    flex-shrink: 0;
+    display: inline-block !important;
+    margin-top: 1.7px;
+}
+
+#header-btn-access-logs:hover,
+#modal-back-btn:hover {
+    opacity: 1;
+    color: #bb86fc;
+    animation: none;
+}
+
+@keyframes terminal-flicker {
+    0%, 88%, 100% { opacity: 0.75; }
+    90%           { opacity: 0.3; }
+    92%           { opacity: 0.6; }
+    94%           { opacity: 0.2; }
+    96%           { opacity: 0.75; }
+}
+
+.modal-state {
+    display: none;
+}
+
+.modal-state.active {
+    display: block;
+    animation: terminalRender 0.25s linear forwards;
+}
+
+@keyframes terminalRender {
+    0%, 19%   { opacity: 0.5; clip-path: inset(0 -30px 80% -30px); filter: brightness(1.5); }
+    20%, 39%  { opacity: 1;   clip-path: inset(0 -30px 60% -30px); filter: brightness(1); }
+    40%, 59%  { opacity: 0.8; clip-path: inset(0 -30px 40% -30px); }
+    60%, 79%  { opacity: 1;   clip-path: inset(0 -30px 20% -30px); filter: brightness(1.2); }
+    80%, 100% { opacity: 1;   clip-path: none; filter: none; }
+}
+
+/* --- Single Status View --- */
+.single-status-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.single-logged-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 3px);
+    color: rgb(var(--accent2TextColor));
+    margin-bottom: 6px;
+}
+
+.single-date-val {
+    letter-spacing: 4px;
+}
+
+.single-date-val .date-dot {
+    color: rgb(var(--bordersColor));
+}
+
+.single-time-val {
+    font-family: var(--monospaceFontFamily);
+    font-size: 1em;
+    color: rgba(var(--accent2TextColor), 0.7);
+    letter-spacing: 1.5px;
+    margin-left: 12px;
+}
+
+.single-loading-bar {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+#modal-state-single .status-capsule {
+    height: 16px;
+    border: none !important;
+}
+
+.single-status-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.single-status-highlight {
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 3px);
+    background-color: rgba(var(--accent2TextColor), 0.6);
+    color: rgb(var(--accent2BgColor));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 3px 6px;
+    border-radius: 3px;
+    letter-spacing: 2px;
+    text-transform: lowercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.single-title-val {
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 2px);
+    line-height: 1.4;
+    flex-grow: 1;
+    display: block;
+    padding-top: 1px;
+}
+
+/* --- History Logs (Connected Timeline) --- */
+.status-history-pane {
+    max-height: 380px;
+    overflow-y: auto;
+    margin-left: -2px;
+    margin-right: -13px;
+    padding-right: 10px;
+}
+
+.history-post-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 15px;
+    padding-bottom: 14px;
+    margin-bottom: 0 !important;
+}
+
+.history-post-box:last-child {
+    padding-bottom: 0;
+}
+
+.history-post-box::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 9px;
+    height: 4px;
+    border-left: 1px solid rgb(var(--accent2TextColor));
+    border-bottom: 1px solid rgb(var(--accent2TextColor));
+    border-bottom-left-radius: 4px;
+}
+
+.history-post-box::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 0;
+    width: 9px;
+    border-left: 1px solid rgb(var(--accent2TextColor));
+    border-top: 1px solid rgb(var(--accent2TextColor));
+    border-top-left-radius: 4px;
+}
+
+.history-post-box:first-child::before {
+    display: none;
+}
+
+.history-post-box:first-child::after {
+    top: 6px;
+}
+
+.history-post-box:last-child::after {
+    display: none;
+}
+
+.history-post-box:last-child::before {
+    height: 7.25px;
+}
+
+.history-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.history-date-tag {
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 4px);
+    background-color: rgba(var(--accent2TextColor), 0.6);
+    color: rgb(var(--accent2BgColor));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 3.2px 6px 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 4px;
+    text-transform: lowercase;
+    white-space: nowrap;
+    align-self: flex-start;
+}
+
+.history-time-val {
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 4px);
+    color: rgba(var(--accent2TextColor), 0.7);
+    letter-spacing: 1.5px;
+    padding-right: 8px;
+}
+
+.history-title {
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 2px);
+    color: color-mix(in srgb, rgba(var(--accent2TextColor), 0.8), white 20%);
+    line-height: 1.4;
+    display: block;
+}
+
+/* Modal Post Body Box (shared between current status & logs) */
+#status-modal .status-post-body.entry {
+    background: color-mix(in srgb, rgb(var(--accent1BgColor)), rgb(var(--postBgColor)) 85%);
+    color: rgba(var(--bodyTextColor), 0.8);
+    border: 2px solid rgba(var(--bordersColor), 0.15);
+    border-radius: 4px;
+    padding: 2px 8px !important;
+    margin: 0 0 3px 0 !important;
+    font-size: calc(1em - 1px) !important;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+#status-modal .status-post-body.entry b,
+#status-modal .status-post-body.entry strong {
+    font-weight: bold;
+}
+
+#status-modal .status-post-body.entry i,
+#status-modal .status-post-body.entry em {
+    font-style: italic;
+}
+
+#status-modal .status-post-body.entry a {
+    color: rgb(var(--linksColor));
+    text-decoration: var(--textLinksDecoration, none);
+}
+
+#status-modal .status-post-body.entry a:hover {
+    color: rgb(var(--linksHoverColor));
+}
+
+#status-modal .status-post-body.entry p,
+#status-modal .status-post-body.entry h1,
+#status-modal .status-post-body.entry h2 {
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+}
+
+#status-modal .status-post-body.entry img,
+#status-modal .status-post-body.entry figure {
+    margin-top: 0 !important;
+    margin-bottom: 2px !important;
+}
+
+#status-modal .status-post-body.entry p:empty,
+#status-modal .status-post-body.entry > br:last-child {
+    display: none !important;
+}
+
+#status-modal .status-post-body.entry iframe[src*="spotify.com"] {
+    height: 80px !important;
+    min-height: 80px !important;
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+}
+
+#single-body.is-empty {
+    display: none !important;
+}
+
+#status-modal #single-body:not(.is-empty) {
+    margin-top: 12px !important;
+}
+
+/* ========================================================
+   3. BACK TO TOP BUTTON
+   ======================================================== */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 24px;
+    height: 24px;
+    z-index: 9999;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease-in-out;
+    color: rgb(var(--accent1TextColor));
+    background-color: rgb(var(--accent1BgColor));
+    box-shadow:
+        0 -2px 0 0 rgb(var(--accent1BgColor)),
+        2px 0 0 0 rgb(var(--accent1BgColor)),
+        0 2px 0 0 rgb(var(--accent1BgColor)),
+        -2px 0 0 0 rgb(var(--accent1BgColor)),
+        0 0 0 2px rgb(var(--bordersColor)),
+        0 -4px 0 0 rgb(var(--bordersColor)),
+        4px 0 0 0 rgb(var(--bordersColor)),
+        0 4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 0 rgb(var(--bordersColor));
+}
+
+#back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#back-to-top:hover {
+    color: rgb(var(--boxShadowsColor));
+    background-color: #bb86fc;
+    box-shadow:
+        0 -2px 0 0 #bb86fc,
+        2px 0 0 0 #bb86fc,
+        0 2px 0 0 #bb86fc,
+        -2px 0 0 0 #bb86fc,
+        0 0 0 2px rgb(var(--bordersColor)),
+        0 -4px 0 0 rgb(var(--bordersColor)),
+        4px 0 0 0 rgb(var(--bordersColor)),
+        0 4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 0 rgb(var(--bordersColor));
+    transform: translateY(-4px);
+}
+
+#back-to-top:active {
+    transform: scale(0.9) translateY(2px);
+}
+
+#back-to-top i {
+    font-size: 16px;
+    line-height: 1;
+}
+
+body.has--boxshadow #back-to-top {
+    -webkit-filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
+}
+
+body.has--boxshadow #back-to-top:hover {
+    -webkit-filter: drop-shadow(6px 8px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(6px 8px 0 rgb(var(--boxShadowsColor)));
+}
+
+body.has--boxshadow #back-to-top:active {
+    -webkit-filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
+}
+
+/* ========================================================
+   4. GLITCH BOOT LOADER & LINGERING CURSOR
+   ======================================================== */
+#glitch-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgb(var(--backgroundColor));
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    animation: terminal-wipe-out 1.6s forwards;
+}
+
+.raw-terminal {
+    position: relative;
+    z-index: 2;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: rgb(var(--accent2TextColor));
+    display: flex;
+    align-items: center;
+}
+
+.boot-prompt {
+    color: rgb(var(--bordersColor));
+    margin-right: 16px;
+}
+
+.typewriter-container {
+    position: relative;
+    display: inline-block;
+}
+
+.boot-text {
+    display: inline-block;
+    -webkit-clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% 0 0);
+    animation: revealText 0.6s steps(12, end) forwards;
+    animation-delay: 0.2s;
+}
+
+.boot-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: rgb(var(--bordersColor));
+    z-index: 2;
+    animation:
+        moveCursor 0.6s steps(12, end) forwards,
+        blinker 0.6s step-end infinite;
+    animation-delay: 0.2s, 0s;
+}
+
+@keyframes revealText {
+    to {
+        -webkit-clip-path: inset(0 0 0 0);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes moveCursor {
+    to { left: 100%; }
+}
+
+@keyframes blinker {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
+}
+
+@keyframes terminal-wipe-out {
+    0%, 75% {
+        clip-path: inset(0 -30px 0 -30px);
+        opacity: 1;
+        filter: none;
+    }
+    80% { clip-path: inset(15% -30px 0 -30px); filter: brightness(1.1); }
+    82% { clip-path: inset(12% -30px 0 -30px); filter: brightness(1); }
+    87% { clip-path: inset(50% -30px 0 -30px); filter: brightness(0.9); }
+    89% { clip-path: inset(46% -30px 0 -30px); filter: brightness(1.2); }
+    94% { clip-path: inset(85% -30px 0 -30px); filter: brightness(1); opacity: 0.9; }
+    96% { clip-path: inset(82% -30px 0 -30px); filter: brightness(1.1); opacity: 0.7; }
+    100% {
+        clip-path: inset(100% -30px 0 -30px);
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 2px,
+        rgba(var(--bordersColor), 0.08) 2px,
+        rgba(var(--bordersColor), 0.08) 4px
+    );
+    z-index: 0;
+    pointer-events: none;
+}
+
+.terminal-hud,
+.terminal-cascade {
+    position: absolute;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 10px;
+    color: rgb(var(--bordersColor));
+    opacity: 0.5;
+    z-index: 1;
+    line-height: 1.6;
+    pointer-events: none;
+}
+
+.terminal-hud {
+    text-transform: uppercase;
+}
+
+.hud-tl {
+    top: 20px;
+    left: 20px;
+}
+
+.hud-tr {
+    top: 20px;
+    right: 20px;
+    text-align: right;
+}
+
+.terminal-cascade {
+    bottom: 20px;
+    left: 20px;
+    line-height: 16px;
+    max-height: 0;
+    overflow: hidden;
+    animation: cascade-reveal 0.6s steps(17, end) forwards;
+    animation-delay: 0.2s;
+}
+
+@keyframes cascade-reveal {
+    to { max-height: 272px; }
+}
+
+.blink-fast {
+    animation: blinker 0.4s step-end infinite;
+}
+
+#lingering-cursor {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 14px;
+    color: rgb(var(--bordersColor));
+    z-index: 999998;
+    opacity: 0;
+    animation:
+        linger-blink 0.6s step-end 5 1.6s,
+        linger-fade 0.4s ease forwards 4.6s;
+}
+
+@keyframes linger-blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
+}
+
+@keyframes linger-fade {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* ========================================================
+   5. CUSTOM MESSAGE PAGE ASSETS
+   ======================================================== */
+.msg-accent-text {
+    color: rgb(var(--bordersColor)) !important;
+    font-weight: bold;
+}
+
+.msg-divider-text {
+    font-family: var(--monospaceFontFamily);
+    font-size: 10px;
+    color: rgb(var(--bordersColor)) !important;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.msg-tech-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+    font-size: 14px !important;
+}
+
+.msg-tech-title::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 1.1em !important;
+    height: 1.1em !important;
+    background-color: rgb(var(--bordersColor)) !important;
+    -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjIiIHJ5PSIyIj48L3JlY3Q+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEwIDEyIDYgMTUiPjwvcG9seWxpbmU+PGxpbmUgeDE9IjEyIiB5MT0iMTUiIHgyPSIxNiIgeTI9IjE1Ij48L2xpbmU+PC9zdmc+") no-repeat center / contain !important;
+    mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjIiIHJ5PSIyIj48L3JlY3Q+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEwIDEyIDYgMTUiPjwvcG9seWxpbmU+PGxpbmUgeDE9IjEyIiB5MT0iMTUiIHgyPSIxNiIgeTI9IjE1Ij48L2xpbmU+PC9zdmc+") no-repeat center / contain !important;
+    margin-top: -1.5px !important;
+    flex-shrink: 0 !important;
+}

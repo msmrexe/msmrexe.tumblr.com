@@ -1,0 +1,287 @@
+/*
+ * Contact Page Layout & Components (/contact)
+ * -------------------------------------------
+ * Authored by Maryam Rezaee (https://maryamrezaee.me)
+ */
+
+body.contact-page {
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   1. MAIN CONTACT WRAPPER & FOOTER
+   ========================================= */
+#contact-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 450px;
+    padding: 80px 20px 20px 20px;
+    box-sizing: border-box;
+    z-index: 1;
+    min-height: 100vh;
+}
+
+#contact-wrapper #footer {
+    margin-top: auto !important;
+    padding-top: 60px;
+    width: 100%;
+    text-align: center;
+}
+
+/* =========================================
+   2. AVATAR & SPINNING TEXT MASK
+   ========================================= */
+#contact-wrapper #sb-image {
+    margin-bottom: 20px;
+}
+
+.spinning-text-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 180px;
+    height: 180px;
+    -webkit-mask-image: conic-gradient(from 0deg, black 0deg 60deg, transparent 60deg 177deg, black 177deg 360deg);
+    mask-image: conic-gradient(from 0deg, black 0deg 60deg, transparent 60deg 177deg, black 177deg 360deg);
+}
+
+@keyframes rotateText {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+#contact-wrapper #svg_circle_text {
+    animation: rotateText 20s linear infinite;
+    transform-origin: center;
+    font-family: var(--monospaceFontFamily);
+}
+
+#contact-wrapper #sb-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* =========================================
+   3. CONTACT POST OVERRIDES & PING LIST
+   ========================================= */
+#contact-wrapper article.post {
+    margin: 0 0 40px 0;
+    width: 100%;
+}
+
+#contact-wrapper blockquote {
+    padding: 8px 12px 4px 15px;
+}
+
+.ping-title {
+    font-family: var(--monospaceFontFamily);
+    color: rgb(var(--headingsColor));
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: lowercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#contact-wrapper ul.terminal-list {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+#contact-wrapper ul.terminal-list > li {
+    line-height: 1.6 !important;
+}
+
+/* =========================================
+   4. PIXELATED CONTACT BUTTONS
+   ========================================= */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 75%;
+    margin-bottom: 60px;
+}
+
+.pixel-contact-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 2px 16px;
+    text-decoration: none !important;
+    background-color: rgba(var(--accent2BgColor), 0.7);
+    color: rgb(var(--accent1TextColor));
+    border: none;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease-in-out,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+    box-shadow:
+        0 -2px 0 0 rgb(var(--accent2BgColor)),
+        2px 0 0 0 rgb(var(--accent2BgColor)),
+        0 2px 0 0 rgb(var(--accent2BgColor)),
+        -2px 0 0 0 rgb(var(--accent2BgColor)),
+        0 0 0 2px rgb(var(--bordersColor)),
+        0 -4px 0 0 rgb(var(--bordersColor)),
+        4px 0 0 0 rgb(var(--bordersColor)),
+        0 4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 0 rgb(var(--bordersColor));
+    filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
+}
+
+.pixel-contact-btn i {
+    font-size: 16px;
+    margin-right: 14px;
+    margin-top: 3px;
+}
+
+.pixel-contact-btn .btn-title {
+    font-family: var(--monospaceFontFamily);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: lowercase;
+}
+
+.pixel-contact-btn .btn-id {
+    margin-left: auto;
+    font-family: var(--monospaceFontFamily);
+    font-size: 13px;
+    opacity: 0.7;
+    text-transform: lowercase;
+}
+
+.pixel-contact-btn:hover {
+    color: rgb(var(--accent2TextColor));
+    background-color: rgb(var(--accent2BgColor));
+    transform: translateY(-4px);
+    filter: drop-shadow(8px 8px 0 rgb(var(--boxShadowsColor)));
+}
+
+.pixel-contact-btn:active {
+    transform: scale(0.98) translateY(2px);
+    filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
+}
+
+/* =========================================
+   5. RETURN TO INDEX BUTTON
+   ========================================= */
+.return-home {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 12px;
+    margin-top: 1px !important;
+    cursor: pointer;
+    text-decoration: none !important;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 1px);
+    text-transform: lowercase;
+    transition: all 0.2s ease-in-out;
+    color: rgb(var(--bordersColor)) !important;
+    background-color: rgb(var(--accent1BgColor));
+    filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
+    box-shadow:
+        0 -2px 0 0 rgb(var(--accent1BgColor)),
+        2px 0 0 0 rgb(var(--accent1BgColor)),
+        0 2px 0 0 rgb(var(--accent1BgColor)),
+        -2px 0 0 0 rgb(var(--accent1BgColor)),
+        0 0 0 2px rgb(var(--bordersColor)),
+        0 -4px 0 0 rgb(var(--bordersColor)),
+        4px 0 0 0 rgb(var(--bordersColor)),
+        0 4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 0 rgb(var(--bordersColor));
+}
+
+.return-home i {
+    font-size: 10px;
+    line-height: 1;
+    margin-top: 3px !important;
+}
+
+.return-home:hover {
+    color: rgb(var(--boxShadowsColor)) !important;
+    background-color: #bb86fc;
+    transform: translateY(-4px);
+    filter: drop-shadow(6px 8px 0 rgb(var(--boxShadowsColor)));
+    box-shadow:
+        0 -2px 0 0 #bb86fc,
+        2px 0 0 0 #bb86fc,
+        0 2px 0 0 #bb86fc,
+        -2px 0 0 0 #bb86fc,
+        0 0 0 2px rgb(var(--bordersColor)),
+        0 -4px 0 0 rgb(var(--bordersColor)),
+        4px 0 0 0 rgb(var(--bordersColor)),
+        0 4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 0 rgb(var(--bordersColor));
+}
+
+.return-home:active {
+    transform: scale(0.9) translateY(2px);
+    filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
+}
+
+/* =========================================
+   6. DESKTOP 2-COLUMN LAYOUT
+   ========================================= */
+.desktop-columns {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.desktop-post-col {
+    order: 1;
+    width: 100%;
+}
+
+.desktop-links-col {
+    order: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@media (min-width: 901px) {
+    #contact-wrapper {
+        max-width: 850px;
+    }
+
+    .desktop-columns {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 60px;
+    }
+
+    .desktop-post-col {
+        order: 2;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .desktop-links-col {
+        order: 1;
+        width: 300px;
+        flex-shrink: 0;
+    }
+
+    .contact-links {
+        width: 100%;
+        margin-bottom: 40px;
+    }
+
+    #contact-wrapper article.post {
+        margin-bottom: 0 !important;
+    }
+}

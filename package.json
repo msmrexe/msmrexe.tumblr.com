@@ -1,0 +1,13 @@
+{
+  "name": "msmrexe-tumblr-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modular self-hosted assets and build pipeline for msmrexe.tumblr.com / me.maryamrezaee.me (based on Pixelution Theme by yeoli-thm).",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node dev.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

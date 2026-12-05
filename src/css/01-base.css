@@ -1,0 +1,408 @@
+/*
+ * Base Styles, Reset, Background, Scrollbar & Typography
+ * ------------------------------------------------------
+ * Based on Pixelution Theme by yeoli-thm (https://yeolithm.com/)
+ * Original vendor CSS: https://cdn.jsdelivr.net/gh/echxn/yeolithm@master/src/css/pixelution.css
+ * Copyright (c) 2023 yeoli-thm | Customized by Maryam Rezaee (https://maryamrezaee.me)
+ */
+
+:root {
+    --heartBulletOutlineSVG: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000000' stroke-width='2.4' d='M12.89,21.353c-0.236,0.159-0.544,0.159-0.78,0 c-1.846-1.233-9.61-6.72-9.61-11.897c0-6.68,7.85-7.75,10-3.25c2.15-4.5,10-3.43,10,3.25c0,5.178-7.764,10.664-9.61,11.895V21.353z'/%3E%3C/svg%3E");
+    --heartBulletFillSVG: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000000' d='M12.89,21.353c-0.236,0.159-0.544,0.159-0.78,0 c-1.846-1.233-9.61-6.72-9.61-11.897c0-6.68,7.85-7.75,10-3.25c2.15-4.5,10-3.43,10,3.25c0,5.178-7.764,10.664-9.61,11.895V21.353z'/%3E%3C/svg%3E");
+    --heartPortraitIconSVG: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.318,14.896c-0.188,0.139-0.431,0.139-0.619,0C6.218,13.947,0,9.683,0,5.647 c0-5.199,6.282-6.029,8-2.523c1.717-3.506,8-2.675,8,2.523C16,9.683,9.782,13.947,8.318,14.896L8.318,14.896z'/%3E%3C/svg%3E");
+    --heartPortraitBorderSVG: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.597,3.5C14.23,3.5,12.969,3.958,12,4.758C11.031,3.957,9.769,3.5,8.402,3.5C5.469,3.5,2.5,5.612,2.5,9.647 c0,4.766,6.422,9.251,8.309,10.456c0.352,0.26,0.768,0.397,1.2,0.397s0.848-0.138,1.125-0.346c2.516-1.631,8.366-5.919,8.366-10.508 C21.5,5.612,18.53,3.5,15.597,3.5z'/%3E%3C/svg%3E");
+    --arrowSVG: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M11.685,6.776v2.456H9.229v2.457H6.772v2.455H4.316V1.854h2.457V4.32h2.456v2.457H11.685z'/%3E%3C/svg%3E");
+}
+
+/* Tumblr desktop iframe controls */
+.iframe-controls--desktop {
+    position: fixed !important;
+    z-index: 9999 !important;
+    top: 5px !important;
+    left: auto !important;
+    right: 10px !important;
+    -webkit-transform: scale(0.8, 0.8) !important;
+    transform: scale(0.8, 0.8) !important;
+    -webkit-transform-origin: top right;
+    transform-origin: top right;
+}
+
+/* Reset & mobile tap highlight removal */
+*,
+*:before,
+*:after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+::-moz-selection {
+    color: rgb(var(--textSelectionColor));
+    background: rgb(var(--textSelectionBgColor));
+}
+
+::selection {
+    color: rgb(var(--textSelectionColor));
+    background: rgb(var(--textSelectionBgColor));
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+main,
+nav,
+section,
+summary {
+    display: block;
+}
+
+html {
+    background-color: rgb(var(--backgroundColor));
+}
+
+body {
+    display: flex;
+    position: relative;
+    background-color: rgb(var(--backgroundColor));
+    font-family: var(--bodyFontFamily);
+    font-size: var(--bodyFontSize);
+    line-height: 1.5;
+    word-break: break-word;
+    word-wrap: break-word;
+    color: rgb(var(--bodyTextColor));
+    overflow-y: scroll;
+    animation: fadeInAnimation ease 3s;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+}
+
+/* Blurred fixed background image (mapped via --bgImage in theme.html / contact.html) */
+body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    /* Expand beyond viewport bounds so blur never shows white edges on mobile */
+    top: -15%;
+    left: -15%;
+    width: 130vw;
+    height: 130vh;
+    background-image: var(--bgImage);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: blur(2px);
+}
+
+/* Lock body scroll cleanly while the glitch boot loader is active */
+html.js.is-booting body {
+    overflow-y: hidden;
+}
+
+/* Prevent raw audio-caption flash before JS initializes custom audio buttons */
+html.js .audio-caption {
+    opacity: 0;
+}
+
+html.js .audio-caption + audio {
+    display: none !important;
+}
+
+/* Custom Scrollbar (enabled via data-custom-scrollbar="true" on <html>) */
+html[data-custom-scrollbar="true"]::-webkit-scrollbar,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-track,
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-corner,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-track,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-corner {
+    background-color: rgb(var(--boxShadowsColor)) !important;
+}
+
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb {
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 6px;
+    background-color: rgb(var(--scrollbarColor, var(--bordersColor)));
+}
+
+/* Links & Media */
+a,
+a:link,
+a:visited {
+    text-decoration: var(--textLinksDecoration);
+    color: rgb(var(--linksColor));
+    transition: all 0.1s ease;
+}
+
+a:hover {
+    color: rgb(var(--linksHoverColor));
+}
+
+a img {
+    border: none;
+    outline: none;
+}
+
+img,
+object,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+iframe {
+    display: block;
+}
+
+/* Typography */
+h1 { font-size: 1.72em; }
+h2 { font-size: 1.45em; }
+h3 { font-size: 1.36em; }
+h4 { font-size: 1.18em; }
+h5 { font-size: 1.09em; }
+h6 { font-size: 1em; }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    position: relative;
+    margin: var(--bodyFontSize) 0;
+    color: rgb(var(--headingsColor));
+}
+
+p,
+hr,
+pre,
+blockquote,
+ol,
+ul {
+    position: relative;
+    margin: var(--bodyFontSize) 0;
+}
+
+small {
+    font-size: 0.91em;
+}
+
+/* Preserve inline text colors inside bold/italic spans */
+b,
+strong,
+i,
+em {
+    color: inherit;
+}
+
+/* Lists */
+ol {
+    counter-reset: item;
+    list-style: none;
+}
+
+ol > li {
+    counter-increment: item;
+    position: relative;
+    margin: 2px 0;
+    padding: 0 0 0 40px;
+}
+
+ol > li:before {
+    content: '.' counter(item);
+    position: absolute;
+    right: calc(100% - 30px);
+    width: 30px;
+    text-align: right;
+    direction: rtl;
+    white-space: nowrap;
+    color: rgb(var(--bulletPointsColor));
+}
+
+ul {
+    list-style: none;
+}
+
+ul > li {
+    position: relative;
+    margin: 2px 0;
+    padding: 0 0 0 40px;
+}
+
+ul > li:before {
+    left: 30px;
+    position: absolute;
+    -webkit-transform: translateX(-100%);
+    transform: translateX(-100%);
+}
+
+body[data-shape="heart"] ul > li:before {
+    content: '';
+    top: 0.25em;
+    width: 0.8em;
+    height: 0.8em;
+    background-color: rgb(var(--bulletPointsColor));
+    -webkit-mask: var(--heartBulletOutlineSVG);
+    mask: var(--heartBulletOutlineSVG);
+}
+
+body[data-shape="circle"] ul > li:before {
+    content: '\26AC';
+    top: 0;
+    font-size: 16px;
+    line-height: calc(var(--bodyFontSize) * 1.2);
+    color: rgb(var(--bulletPointsColor));
+}
+
+/* Custom Terminal Bullets for post entries and contact terminal lists */
+.entry ul:not([class]),
+ul.terminal-list {
+    list-style: none !important;
+}
+
+.entry ul:not([class]) > li,
+ul.terminal-list > li {
+    padding-left: 14px !important;
+    margin-bottom: 8px !important;
+    position: relative;
+}
+
+body[data-shape="circle"] .entry ul:not([class]) > li::before,
+body[data-shape="heart"] .entry ul:not([class]) > li::before,
+body[data-shape="circle"] ul.terminal-list > li::before,
+body[data-shape="heart"] ul.terminal-list > li::before {
+    content: '>' !important;
+    font-family: var(--monospaceFontFamily) !important;
+    font-size: 8.5px !important;
+    font-weight: bold !important;
+    color: rgb(var(--bulletPointsColor)) !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 2px !important;
+    -webkit-transform: none !important;
+    transform: none !important;
+    text-shadow: 2px 2px 0 rgb(var(--boxShadowsColor)) !important;
+}
+
+/* Blockquote, Code & Divider */
+blockquote {
+    position: relative;
+    background-color: rgb(var(--boxShadowsColor));
+    padding: 8px 15px;
+    border-radius: 4px;
+}
+
+blockquote:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background-color: rgb(var(--blockquoteBordersColor));
+}
+
+blockquote > *:first-child {
+    margin-top: 0;
+}
+
+blockquote > *:last-child {
+    margin-bottom: 0;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 16px;
+    font-family: var(--monospaceFontFamily);
+    background-color: rgba(var(--bodyTextColor), 0.1);
+}
+
+code {
+    padding: 0.2em 0.4em;
+    font-family: var(--monospaceFontFamily);
+    border-radius: 2px;
+    background-color: rgba(var(--bodyTextColor), 0.1);
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid rgba(var(--bordersColor), 0.4);
+}
+
+/* Tooltipster Pixel Theme */
+.tooltipster-content {
+    margin: 6px 4px;
+    padding: 2px 6px;
+    max-width: 280px;
+    line-height: 1.2;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 1px);
+    text-align: center;
+    color: rgb(var(--bodyTextColor));
+    background: rgb(var(--postBgColor));
+    box-shadow:
+        0 -2px 0 0 rgb(var(--postBgColor)),
+        2px 0 0 0 rgb(var(--postBgColor)),
+        0 2px 0 0 rgb(var(--postBgColor)),
+        -2px 0 0 0 rgb(var(--postBgColor)),
+        0 0 0 2px rgb(var(--bordersColor)),
+        0 -4px 0 0 rgb(var(--bordersColor)),
+        4px 0 0 0 rgb(var(--bordersColor)),
+        0 4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 0 rgb(var(--bordersColor));
+}
+
+body.has--boxshadow .tooltipster-content {
+    -webkit-filter: drop-shadow(3px 3px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(3px 3px 0 rgb(var(--boxShadowsColor)));
+}
+
+/* Utilities */
+.resetlist {
+    margin: 0;
+}
+
+.resetlist > li {
+    margin: 0;
+    padding: 0;
+}
+
+.resetlist > li:before {
+    display: none;
+}
+
+.clearfix:after {
+    content: '';
+    clear: both;
+    display: block;
+}
+
+i.fi {
+    display: block;
+    color: inherit;
+}
+
+i.fi:before {
+    line-height: inherit;
+}
+
+@-webkit-keyframes fadeInAnimation {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInAnimation {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

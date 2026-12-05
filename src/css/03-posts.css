@@ -1,0 +1,1228 @@
+/*
+ * Post Cards, Tabs, Trail Blocks, Media, NPF, Audio, Info, Notes & Permalinks
+ * ---------------------------------------------------------------------------
+ * Based on Pixelution Theme by yeoli-thm (https://yeolithm.com/)
+ * Original vendor CSS: https://cdn.jsdelivr.net/gh/echxn/yeolithm@master/src/css/pixelution.css
+ * Copyright (c) 2023 yeoli-thm | Customized by Maryam Rezaee (https://maryamrezaee.me)
+ */
+
+.post {
+    position: relative;
+    margin: var(--postMargin) 0 0 0;
+}
+
+body.has--boxshadow .post {
+    -webkit-filter: drop-shadow(8px 8px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(8px 8px 0 rgb(var(--boxShadowsColor)));
+}
+
+/* --- Post Tabs (pure CSS radio buttons) --- */
+input[name*="posttab_"] {
+    overflow: hidden;
+    position: absolute;
+    left: -1000px;
+    width: 0;
+    height: 0;
+}
+
+.tbutton-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    overflow: hidden;
+    position: relative;
+    margin-left: -4px;
+    width: calc(100% + 8px);
+    height: 26px;
+}
+
+.tbutton-wrapper label {
+    flex: initial;
+    display: block;
+    cursor: pointer;
+    position: relative;
+    margin-left: 4px;
+    padding: 4px 4px 0 4px;
+    --tabBgColor: rgb(var(--accent2BgColor));
+    color: rgb(var(--accent2TextColor));
+    transition: all 0.2s ease-in-out;
+}
+
+.tbutton-wrapper label span {
+    display: block;
+    position: relative;
+    padding: 0 20px 0 12px;
+    height: 18px;
+    line-height: 18px;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 2px);
+    background: var(--tabBgColor);
+    box-shadow:
+        2px 4px 0 var(--tabBgColor),
+        0 -2px 0 var(--tabBgColor),
+        2px 0 0 var(--tabBgColor),
+        -2px 0 0 var(--tabBgColor),
+        -4px 2px 0 var(--tabBgColor),
+        -6px 4px 0 var(--tabBgColor),
+        -8px 6px 0 var(--tabBgColor),
+        -10px 8px 0 var(--tabBgColor),
+        -12px 10px 0 var(--tabBgColor),
+        -14px 12px 0 var(--tabBgColor),
+        -16px 14px 0 var(--tabBgColor),
+        -18px 16px 0 var(--tabBgColor),
+        -20px 18px 0 var(--tabBgColor),
+        4px 0 0 rgb(var(--bordersColor)),
+        0 -4px 0 rgb(var(--bordersColor)),
+        2px -2px 0 rgb(var(--bordersColor)),
+        -2px -2px 0 rgb(var(--bordersColor)),
+        -4px 0 0 rgb(var(--bordersColor)),
+        -6px 2px 0 rgb(var(--bordersColor)),
+        -8px 4px 0 rgb(var(--bordersColor)),
+        -10px 6px 0 rgb(var(--bordersColor)),
+        -12px 8px 0 rgb(var(--bordersColor)),
+        -14px 10px 0 rgb(var(--bordersColor)),
+        -16px 12px 0 rgb(var(--bordersColor)),
+        -18px 14px 0 rgb(var(--bordersColor)),
+        -20px 16px 0 rgb(var(--bordersColor));
+}
+
+/* Active tab styling (works across all post IDs, fallback _0, and _contact) */
+input[id^="maintab_"]:checked ~ .tbutton-wrapper label.maintab_button,
+input[id^="infotab_"]:checked ~ .tbutton-wrapper label.infotab_button,
+input[id^="notetab_"]:checked ~ .tbutton-wrapper label.notetab_button {
+    --tabBgColor: rgb(var(--accent1BgColor));
+    color: rgb(var(--accent1TextColor));
+    cursor: default;
+    z-index: 5;
+}
+
+input[id^="maintab_"]:checked ~ .tbody-wrapper .maintab-section,
+input[id^="infotab_"]:checked ~ .tbody-wrapper .infotab-section,
+input[id^="notetab_"]:checked ~ .tbody-wrapper .notetab-section {
+    display: block;
+}
+
+/* Inactive tab hover highlight */
+input[id^="maintab_"]:not(:checked) ~ .tbutton-wrapper label.maintab_button:hover,
+input[id^="infotab_"]:not(:checked) ~ .tbutton-wrapper label.infotab_button:hover,
+input[id^="notetab_"]:not(:checked) ~ .tbutton-wrapper label.notetab_button:hover {
+    --tabBgColor: #bb86fc;
+    color: rgb(var(--boxShadowsColor));
+}
+
+input[id^="maintab_"]:not(:checked) ~ .tbutton-wrapper label.maintab_button:hover span,
+input[id^="infotab_"]:not(:checked) ~ .tbutton-wrapper label.infotab_button:hover span,
+input[id^="notetab_"]:not(:checked) ~ .tbutton-wrapper label.notetab_button:hover span {
+    color: rgb(var(--boxShadowsColor));
+}
+
+/* --- Pinned Post Minimize / Expand Tab --- */
+.pinned-toggle-tab {
+    margin-right: auto !important;
+    margin-left: 4px !important;
+    --tabBgColor: rgb(var(--accent2BgColor));
+    transition: all 0.2s ease-in-out;
+}
+
+.pinned-toggle-tab:hover {
+    --tabBgColor: #bb86fc !important;
+    color: rgb(var(--boxShadowsColor)) !important;
+}
+
+.pinned-toggle-tab:hover span {
+    color: rgb(var(--boxShadowsColor)) !important;
+}
+
+.pinned-toggle-tab span {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 0 12px 0 20px !important;
+    box-shadow:
+        -2px 4px 0 var(--tabBgColor),
+        0 -2px 0 var(--tabBgColor),
+        -2px 0 0 var(--tabBgColor),
+        2px 0 0 var(--tabBgColor),
+        4px 2px 0 var(--tabBgColor),
+        6px 4px 0 var(--tabBgColor),
+        8px 6px 0 var(--tabBgColor),
+        10px 8px 0 var(--tabBgColor),
+        12px 10px 0 var(--tabBgColor),
+        14px 12px 0 var(--tabBgColor),
+        16px 14px 0 var(--tabBgColor),
+        18px 16px 0 var(--tabBgColor),
+        20px 18px 0 var(--tabBgColor),
+        -4px 0 0 rgb(var(--bordersColor)),
+        0 -4px 0 rgb(var(--bordersColor)),
+        -2px -2px 0 rgb(var(--bordersColor)),
+        2px -2px 0 rgb(var(--bordersColor)),
+        4px 0 0 rgb(var(--bordersColor)),
+        6px 2px 0 rgb(var(--bordersColor)),
+        8px 4px 0 rgb(var(--bordersColor)),
+        10px 6px 0 rgb(var(--bordersColor)),
+        12px 8px 0 rgb(var(--bordersColor)),
+        14px 10px 0 rgb(var(--bordersColor)),
+        16px 12px 0 rgb(var(--bordersColor)),
+        18px 14px 0 rgb(var(--bordersColor)),
+        20px 16px 0 rgb(var(--bordersColor)) !important;
+}
+
+.pinned-toggle-tab span i {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 14px !important;
+    font-size: 8px !important;
+    margin-top: -1px !important;
+}
+
+/* Smooth collapse transitions for pinned post content */
+article.post:has(.pinned-toggle-tab) .trail-content,
+article.post:has(.pinned-toggle-tab) .trail-content-answer,
+article.post:has(.pinned-toggle-tab) .trail-block > li.trail-attribution:not(.is--pinned),
+article.post:has(.pinned-toggle-tab) .permalink,
+article.post:has(.pinned-toggle-tab) .infotab-section,
+article.post:has(.pinned-toggle-tab) .notetab-section {
+    max-height: 4000px;
+    opacity: 1;
+    overflow: hidden;
+    transition:
+        max-height 0.45s ease-in-out,
+        opacity 0.3s ease-in-out,
+        padding 0.4s ease-in-out,
+        margin 0.4s ease-in-out;
+}
+
+article.post.is-minimized .trail-content,
+article.post.is-minimized .trail-content-answer,
+article.post.is-minimized .trail-block > li.trail-attribution:not(.is--pinned),
+article.post.is-minimized .permalink,
+article.post.is-minimized .infotab-section,
+article.post.is-minimized .notetab-section {
+    max-height: 0 !important;
+    opacity: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    border-width: 0 !important;
+}
+
+article.post:has(.pinned-toggle-tab) .tbody-wrapper {
+    transition: padding-bottom 0.4s ease-in-out;
+}
+
+article.post.is-minimized .tbody-wrapper {
+    padding-bottom: 8px !important;
+}
+
+/* --- Post Body Wrapper & Trail Blocks --- */
+.tbody-wrapper {
+    position: relative;
+    padding: 8px;
+    background-color: rgb(var(--accent1BgColor));
+    box-shadow:
+        2px -2px 0 0 rgb(var(--accent1BgColor)),
+        0 -2px 0 0 rgb(var(--accent1BgColor)),
+        2px 0 0 0 rgb(var(--accent1BgColor)),
+        0 2px 0 0 rgb(var(--accent1BgColor)),
+        -2px 0 0 0 rgb(var(--accent1BgColor)),
+        0 0 0 2px rgb(var(--bordersColor)),
+        4px -4px 0 0 rgb(var(--bordersColor)),
+        0 -4px 0 0 rgb(var(--bordersColor)),
+        4px 0 0 0 rgb(var(--bordersColor)),
+        0 4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 0 rgb(var(--bordersColor));
+}
+
+.maintab-section,
+.infotab-section,
+.notetab-section {
+    display: none;
+}
+
+ul.trail-block {
+    margin: 0;
+}
+
+ul.trail-block + ul.trail-block,
+li.trail-content-answer + li.trail-content-answer,
+li.trail-attribution.is--pinned + li.trail-content-answer {
+    margin-top: 8px;
+}
+
+ul.trail-block > li:before {
+    display: none;
+}
+
+li.trail-attribution {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+li.trail-content,
+li.trail-content-answer {
+    margin: 0;
+    padding: 0;
+    border-radius: 4px;
+    background-color: rgb(var(--postBgColor));
+    border: 2px solid rgb(var(--bordersColor));
+}
+
+li.trail-attribution + li.trail-content {
+    margin-top: 8px;
+}
+
+/* --- Author Attribution & Pinned Label --- */
+.attr-author-portrait {
+    flex: none;
+    display: block;
+    position: relative;
+    margin: 2px 16px 2px 8px;
+    width: 20px;
+    height: 20px;
+}
+
+body[data-shape="heart"] .attr-author-portrait:before {
+    content: '';
+    position: absolute;
+    margin: -2px;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    background-color: rgb(var(--bordersColor));
+    -webkit-mask: var(--heartPortraitBorderSVG);
+    mask: var(--heartPortraitBorderSVG);
+}
+
+.attr-author-portrait img {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: 0;
+}
+
+.attr-author-portrait img,
+.answer-author-portrait img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+
+body[data-shape="heart"] .attr-author-portrait img {
+    margin: 2px;
+    width: 16px;
+    height: 16px;
+    background-color: rgb(var(--bordersColor));
+    -webkit-mask: var(--heartPortraitIconSVG);
+    mask: var(--heartPortraitIconSVG);
+}
+
+body[data-shape="circle"] .attr-author-portrait img {
+    border-radius: 25%;
+    background-color: rgb(var(--bordersColor));
+    border: 2px solid rgb(var(--bordersColor));
+}
+
+.attr-author-name {
+    flex: auto;
+    display: block;
+    overflow: hidden;
+    padding: 0 12px;
+    height: 28px;
+    line-height: 24px;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 1px);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: 2em;
+    color: rgb(var(--postUsernamesTextColor));
+    background-color: rgb(var(--postUsernamesBgColor));
+    border: 2px solid rgb(var(--bordersColor));
+    transition: all 0.2s ease-in-out;
+}
+
+.attr-author-name a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.post-tumblelog-name {
+    transition: all 0.2s ease-in-out;
+}
+
+.attr-author-name:hover,
+.post-tumblelog-name:hover {
+    background-color: #bb86fc !important;
+    border-color: #bb86fc !important;
+}
+
+.attr-author-name:hover a,
+.post-tumblelog-name:hover {
+    color: rgb(var(--boxShadowsColor)) !important;
+}
+
+.attr-pinned {
+    flex: none;
+    display: block;
+    position: relative;
+    margin-left: 8px;
+    margin-right: -12px;
+    padding: 0 12px;
+    line-height: 24px;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 1px);
+    border-radius: 2em 0 0 2em;
+    color: rgb(var(--postPinnedTextColor));
+    background-color: rgb(var(--postPinnedLabelColor));
+    border: 2px solid rgb(var(--bordersColor));
+}
+
+.attr-pinned i.fi {
+    float: left;
+    margin-right: 8px;
+}
+
+/* --- Entry Content --- */
+.entry {
+    margin: 16px;
+}
+
+article.post .entry,
+.maintab-section .entry,
+.trail-content .entry,
+.trail-content-answer .entry {
+    padding: 10px;
+}
+
+/* --- Photosets (PXU Photoset) --- */
+.clearit:before,
+.clearit:after {
+    content: '';
+    display: block;
+    clear: both;
+}
+
+.photo-slideshow {
+    float: left;
+    width: 100%;
+    margin-bottom: -4px;
+}
+
+.photo-slideshow .row {
+    clear: both;
+    width: 100%;
+}
+
+.photo-slideshow .pxu-photo {
+    display: block;
+    float: left;
+    margin-bottom: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.photo-slideshow .pxu-photo img {
+    display: block;
+}
+
+.photo-slideshow.processed .pxu-photo img {
+    width: 100%;
+    height: auto;
+}
+
+.photo-slideshow .pxu-photo:first-child img {
+    margin-left: 0;
+}
+
+.photo-slideshow .count-1 { width: 100%; }
+.photo-slideshow .count-2 { width: 50%; }
+.photo-slideshow .count-3 { width: 33.33%; }
+.photo-slideshow .count-4 { width: 25%; }
+.photo-slideshow .count-5 { width: 20%; }
+
+.photo-slideshow .info {
+    display: none;
+}
+
+.photo-data {
+    position: relative;
+    float: left;
+}
+
+a.tumblr-box {
+    position: absolute !important;
+    z-index: 10;
+    top: 0;
+    left: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    text-shadow: none;
+    text-decoration: none;
+    background-image: none !important;
+}
+
+/* --- Embeds, Video, Spotify & Tumblr Iframes --- */
+.tmblr-embed {
+    opacity: 0;
+    margin: 4px 0;
+    transition: opacity 0.25s ease;
+}
+
+.tmblr-embed.processed {
+    opacity: 1;
+}
+
+p + .tmblr-embed,
+.tmblr-embed + p {
+    margin-top: 1em;
+}
+
+.vid-resize {
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 56.25%;
+    width: 100% !important;
+    height: 0 !important;
+}
+
+.vid-resize iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.instagram-media {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.soundcloud_audio_player {
+    max-width: 100%;
+    height: 150px !important;
+}
+
+.tmblr-embed.processed .soundcloud_audio_player {
+    height: calc(150px + 30%) !important;
+}
+
+.spotify_audio_player {
+    width: 100%;
+}
+
+/* Full-sized Spotify embeds inside posts */
+iframe[src*="spotify.com"] {
+    height: 352px !important;
+    min-height: 352px !important;
+    width: 100% !important;
+    display: block !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+
+figure:has(iframe[src*="spotify.com"]),
+div.tmblr-embed:has(iframe[src*="spotify.com"]),
+.audio_container:has(iframe[src*="spotify.com"]) {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    display: block !important;
+    clear: both !important;
+}
+
+/* Dark violet filter for Ask Box & Tumblr hover blog cards */
+iframe#ask_form,
+iframe.tmblr-iframe--blog-card {
+    filter: invert(95%) sepia(100%) hue-rotate(205deg) saturate(250%) contrast(120%) brightness(85%);
+    border-radius: 8px !important;
+}
+
+/* --- GIF / Post Attribution --- */
+p.tmblr-attribution {
+    margin-top: 0;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 1px);
+    color: inherit;
+}
+
+.entry .tmblr-attribution,
+.entry .post-attribution,
+.entry div:has(> a.tumblr_blog),
+.entry p:has(> a.tumblr_blog) {
+    margin-top: 14px !important;
+}
+
+.entry .tmblr-attribution,
+.entry .tmblr-attribution a,
+.entry .post-attribution a,
+.entry a.tumblr_blog {
+    color: rgb(var(--linksColor)) !important;
+    text-decoration: none !important;
+}
+
+.entry .tmblr-attribution a:hover,
+.entry .post-attribution a:hover,
+.entry a.tumblr_blog:hover {
+    color: rgb(var(--linksHoverColor)) !important;
+}
+
+/* --- NPF Post Formats --- */
+a.read_more {
+    position: relative;
+    display: block;
+    padding: 0 12px;
+    line-height: 24px;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 1px);
+    text-transform: lowercase;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 2em;
+    color: rgb(var(--accent2TextColor));
+    background: rgb(var(--accent2BgColor));
+    border: 2px solid rgb(var(--bordersColor));
+}
+
+.npf_quirky {
+    font-size: 1.36em !important;
+}
+
+.poll-post .poll-question {
+    font-size: 1.45em !important;
+    color: rgb(var(--headingsColor));
+}
+
+.poll-post a.poll-row {
+    font-size: inherit !important;
+    font-weight: normal !important;
+    color: rgb(var(--postPollTextColor)) !important;
+    background-color: rgb(var(--postPollBgColor)) !important;
+}
+
+p.npf_quote {
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    font-size: 1.36em !important;
+    font-style: italic;
+    color: rgb(var(--headingsColor));
+}
+
+p.npf_quote:before,
+p.npf_quote:after {
+    overflow: hidden;
+    display: inline-block;
+    height: 0.82em;
+    font-size: 1.54em;
+    font-style: normal;
+}
+
+p.npf_quote:before {
+    content: '\201C';
+    margin-right: 0.25em;
+}
+
+p.npf_quote:after {
+    content: '\201D';
+    margin-left: 0.25em;
+}
+
+p.npf_quote b {
+    color: inherit;
+}
+
+div.npf-link-block {
+    display: flex;
+    overflow: hidden;
+    justify-content: center;
+    margin: 12px 0 !important;
+    border-radius: 4px !important;
+    border: 1px solid rgba(var(--postLinksOverlayColor), 0.12) !important;
+}
+
+div.npf-link-block > a {
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+div.npf-link-block .poster {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 250px;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: content-box;
+    border-bottom: 1px solid rgba(var(--postLinksOverlayColor), 0.12) !important;
+}
+
+div.npf-link-block .poster:before {
+    content: '';
+    position: absolute;
+    display: block;
+    opacity: 0.4;
+    width: 100%;
+    height: 100%;
+    background: rgb(var(--postLinksOverlayColor)) !important;
+}
+
+div.npf-link-block .title {
+    overflow: hidden;
+    margin: 12px;
+    font-size: 1.54em !important;
+    line-height: 1.2 !important;
+    max-height: calc(1.2em * 4) !important;
+    overflow-wrap: anywhere;
+    text-overflow: ellipsis;
+}
+
+div.npf-link-block .poster .title {
+    position: absolute;
+    padding: 0 !important;
+    font-weight: 400;
+    text-align: center;
+    color: rgb(var(--postLinksOverlayTextColor)) !important;
+}
+
+div.npf-link-block.no-poster .title {
+    padding: 0 !important;
+}
+
+div.npf-link-block .bottom {
+    margin: 12px;
+    padding: 0 !important;
+    line-height: inherit !important;
+    color: inherit;
+}
+
+div.npf-link-block .bottom .description {
+    overflow: hidden;
+    margin: 0;
+    max-height: 3em !important;
+    font-size: 1em !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+    text-overflow: ellipsis;
+    color: inherit;
+}
+
+div.npf-link-block .bottom .site-name {
+    opacity: 0.7 !important;
+    margin-top: 1em !important;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 1px);
+    font-weight: 400;
+    line-height: 1.5 !important;
+    text-transform: uppercase;
+    color: inherit;
+}
+
+p.npf_chat {
+    font-family: var(--monospaceFontFamily) !important;
+}
+
+/* --- Native & NPF Audio Player --- */
+.audio-wrapper,
+.audio-caption {
+    display: block !important;
+    position: relative;
+    margin: 16px 0;
+    padding: 0 60px 0 24px;
+    height: 60px;
+    border-radius: 30px;
+    background-color: rgb(var(--postAudioPlayerBgColor));
+}
+
+.audio-caption.processed {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.audio-wrapper.has--cover,
+.audio-caption.has--cover {
+    margin: 30px 0;
+    padding-left: 104px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.audio-wrapper.has--cover:before,
+.audio-caption.has--cover:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: rgba(var(--postAudioPlayerBgColor), 0.88);
+}
+
+.audioinfo,
+.audio-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    padding: 0 !important;
+    height: inherit;
+    font-family: var(--monospaceFontFamily);
+    color: rgb(var(--postAudioPlayerTextColor));
+}
+
+.trackname,
+.tmblr-audio-meta.title {
+    overflow: hidden;
+    font-weight: 700;
+    line-height: 1.5 !important;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.trackartist,
+.tmblr-audio-meta.artist {
+    overflow: hidden;
+    font-size: calc(1em - 1px) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.tmblr-audio-meta.album {
+    display: none !important;
+}
+
+img.albumart,
+img.album-cover {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: rgb(var(--postAudioPlayerBgColor));
+    border: 4px solid rgb(var(--postAudioPlayerBgColor));
+    object-fit: cover;
+}
+
+.nativebutton,
+.svgaudiobutton {
+    overflow: hidden;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: rgb(var(--postAudioPlayerBgColor));
+    background-color: rgb(var(--postAudioPlayerTextColor));
+}
+
+.nativebutton {
+    border: 4px solid rgb(var(--postAudioPlayerTextColor));
+}
+
+.audio_player {
+    margin: -1px 0 0 -5px;
+}
+
+.tumblr_audio_player {
+    opacity: 0;
+    width: 34px !important;
+    height: 27px !important;
+}
+
+.svgaudiobutton.playable {
+    cursor: pointer;
+}
+
+.svgaudiobutton svg {
+    fill: currentColor;
+    display: block;
+    margin: 8px;
+    width: 16px;
+    height: 16px;
+}
+
+svg.pausebutton,
+.svgaudiobutton.playing svg.playbutton {
+    display: none;
+}
+
+.svgaudiobutton.playing svg.pausebutton {
+    display: block;
+}
+
+/* --- Ask / Answer Posts --- */
+li.trail-content-answer {
+    margin: 0 48px 0 0;
+}
+
+.answer-author-portrait {
+    position: absolute;
+    top: -2px;
+    right: -50px;
+    width: 38px;
+    height: 38px;
+    border-radius: 4px;
+    background-color: rgb(var(--postUsernamesBgColor));
+    border: 2px solid rgb(var(--bordersColor));
+}
+
+body[data-shape="heart"] .answer-author-portrait:before {
+    content: '';
+    position: absolute;
+    margin: 5px;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    background-color: rgb(var(--bordersColor));
+    -webkit-mask: var(--heartPortraitBorderSVG);
+    mask: var(--heartPortraitBorderSVG);
+}
+
+body[data-shape="heart"] .answer-author-portrait img {
+    margin: 9px;
+    width: 16px;
+    height: 16px;
+    background-color: rgb(var(--bordersColor));
+    -webkit-mask: var(--heartPortraitIconSVG);
+    mask: var(--heartPortraitIconSVG);
+}
+
+body[data-shape="circle"] .answer-author-portrait img {
+    margin: 7px;
+    width: 20px;
+    height: 20px;
+    border-radius: 25%;
+    background-color: rgb(var(--bordersColor));
+    border: 2px solid rgb(var(--bordersColor));
+}
+
+.answer-arrow {
+    overflow: hidden;
+    position: absolute;
+    top: 10px;
+    left: -8px;
+    width: 8px;
+    height: 14px;
+}
+
+.answer-arrow:before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: -2px;
+    width: 6px;
+    height: 6px;
+    background: rgb(var(--postUsernamesBgColor));
+    box-shadow:
+        4px 0 0 2px rgb(var(--postUsernamesBgColor)),
+        -4px 0 0 -2px rgb(var(--postUsernamesBgColor)),
+        -6px 0 0 -2px rgb(var(--bordersColor)),
+        -2px 0 0 0 rgb(var(--bordersColor)),
+        2px 0 0 2px rgb(var(--bordersColor)),
+        6px 0 0 4px rgb(var(--bordersColor));
+}
+
+.answer-arrow:after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 0;
+    width: 6px;
+    height: 2px;
+    background: rgb(var(--postUsernamesBgColor));
+}
+
+.answer-username {
+    overflow: hidden;
+    padding: 0 16px;
+    height: 36px;
+    line-height: 36px;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 1px);
+    text-align: right;
+    text-transform: lowercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: 2px 2px 0 0;
+    color: rgb(var(--postUsernamesTextColor));
+    background-color: rgb(var(--postUsernamesBgColor));
+    border-bottom: 2px solid rgb(var(--bordersColor));
+}
+
+.answer-username a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Info Tab --- */
+ul.info-block {
+    margin: 0;
+}
+
+ul.info-block > li {
+    display: flex;
+    overflow: hidden;
+    margin-top: 4px;
+    line-height: 1.2;
+    border-radius: 4px;
+    background: rgb(var(--postBgColor));
+    border: 2px solid rgb(var(--bordersColor));
+}
+
+ul.info-block > li:first-child {
+    margin-top: 0;
+}
+
+.info-label {
+    flex: none;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    overflow: hidden;
+    padding: 8px 12px;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 1px);
+    width: 120px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgb(var(--accent2TextColor));
+    background-color: rgb(var(--accent2BgColor));
+    border-right: 2px solid rgb(var(--bordersColor));
+}
+
+.info-label span {
+    flex: initial;
+    display: block;
+}
+
+.info-entry {
+    flex: auto;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    padding: 6px 10px;
+}
+
+.info-entry a {
+    flex: initial;
+    display: block;
+    margin: 4px 6px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.info-entry a:hover {
+    text-decoration: var(--textLinksDecoration);
+}
+
+body[data-body-font-family="Share Tech Mono"] .tags a,
+body[data-body-font-family="Ubuntu Mono"] .tags a {
+    word-spacing: -0.1em;
+}
+
+/* --- Notes Tab --- */
+.notes-wrapper {
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 344px;
+    margin: 0;
+    border-radius: 4px;
+    background: rgb(var(--postBgColor));
+    border: 2px solid rgb(var(--bordersColor));
+}
+
+ol.notes {
+    margin: 12px 16px;
+}
+
+ol.notes > li:before {
+    display: none;
+}
+
+ol.notes > li {
+    position: relative;
+    margin: 4px 0;
+    padding: calc((28px - 1.5em) / 2) 0 0 30px;
+    min-height: 28px;
+}
+
+ol.notes > li:last-child > blockquote {
+    margin-bottom: 16px;
+}
+
+ol.notes .avatar_frame {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+body[data-shape="heart"] .avatar_frame:before {
+    content: '';
+    position: absolute;
+    margin: -4px;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    background-color: rgb(var(--bordersColor));
+    -webkit-mask: var(--heartPortraitBorderSVG);
+    mask: var(--heartPortraitBorderSVG);
+    -webkit-transform: scale(0.8, 0.8);
+    transform: scale(0.8, 0.8);
+}
+
+ol.notes img.avatar {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: 0;
+}
+
+body[data-shape="heart"] ol.notes img.avatar {
+    width: 16px;
+    height: 16px;
+    background-color: rgb(var(--bordersColor));
+    -webkit-mask: var(--heartPortraitIconSVG);
+    mask: var(--heartPortraitIconSVG);
+    -webkit-transform: scale(0.76, 0.76);
+    transform: scale(0.76, 0.76);
+}
+
+body[data-shape="circle"] ol.notes img.avatar {
+    border-radius: 50%;
+    background-color: rgb(var(--bordersColor));
+    border: 2px solid rgb(var(--bordersColor));
+}
+
+ol.notes .action a,
+a.more_notes_link,
+span.notes_loading {
+    font-weight: 700;
+}
+
+ol.notes .more_notes_link_container {
+    text-align: left !important;
+}
+
+.notes-loading {
+    font-weight: 700;
+    margin: 16px;
+}
+
+/* --- Permalink Action Bar --- */
+ul.permalink {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    margin-top: 10px;
+}
+
+ul.permalink > li {
+    flex: none;
+    display: block;
+    overflow: hidden;
+    position: relative;
+    margin-top: 0;
+    margin-left: 6px;
+    border-radius: 2em;
+}
+
+ul.permalink > li.nc_button {
+    flex: initial;
+    margin: 0 auto 0 0;
+}
+
+li.nc_button > label,
+li.nc_button > a,
+li.rb_button > a,
+li.lk_button > span {
+    display: block;
+    overflow: hidden;
+    padding: 0 12px;
+    line-height: 24px;
+    font-family: var(--monospaceFontFamily);
+    font-size: calc(1em - 2px);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-decoration: none;
+    border-radius: inherit;
+    color: rgb(var(--accent2TextColor));
+    background: rgb(var(--accent2BgColor));
+    border: 2px solid rgb(var(--bordersColor));
+}
+
+.permalink a,
+.permalink label,
+.permalink .lk_button span {
+    transition: all 0.2s ease-in-out;
+}
+
+.permalink a:hover,
+.permalink label:hover,
+.permalink .lk_button:hover span {
+    background-color: #bb86fc !important;
+    color: rgb(var(--boxShadowsColor)) !important;
+    border-color: #bb86fc !important;
+}
+
+li.lk_button .like_button {
+    position: absolute;
+    z-index: 5;
+    opacity: 0.01;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+
+li.lk_button .like_button.liked + span:after {
+    content: 'd';
+}
+
+li.lk_button > span.unlike {
+    position: absolute;
+    opacity: 0;
+    top: 0;
+    left: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+li.lk_button .like_button.liked:hover + span + span.unlike {
+    opacity: 1;
+}
+
+input[id*="notetab_"] ~ .tbody-wrapper li.nc_button > label {
+    cursor: pointer;
+}
+
+input[id*="notetab_"]:checked ~ .tbody-wrapper li.nc_button > label {
+    cursor: default;
+}
