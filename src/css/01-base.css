@@ -64,6 +64,8 @@ summary {
 
 html {
     background-color: rgb(var(--backgroundColor));
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -76,7 +78,6 @@ body {
     word-break: break-word;
     word-wrap: break-word;
     color: rgb(var(--bodyTextColor));
-    overflow-y: scroll;
     animation: fadeInAnimation ease 3s;
     animation-iteration-count: 1;
     animation-fill-mode: forwards;
@@ -99,9 +100,10 @@ body::before {
     filter: blur(2px);
 }
 
-/* Lock body scroll cleanly while the glitch boot loader is active */
+/* Lock root scroll cleanly while the glitch boot loader is active */
+html.js.is-booting,
 html.js.is-booting body {
-    overflow-y: hidden;
+    overflow: hidden;
 }
 
 /* Prevent raw audio-caption flash before JS initializes custom audio buttons */
@@ -113,27 +115,7 @@ html.js .audio-caption + audio {
     display: none !important;
 }
 
-/* Custom Scrollbar (enabled via data-custom-scrollbar="true" on <html>) */
-html[data-custom-scrollbar="true"]::-webkit-scrollbar,
-html[data-custom-scrollbar="true"] ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-track,
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-corner,
-html[data-custom-scrollbar="true"] ::-webkit-scrollbar-track,
-html[data-custom-scrollbar="true"] ::-webkit-scrollbar-corner {
-    background-color: rgb(var(--boxShadowsColor)) !important;
-}
-
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb,
-html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb {
-    min-width: 24px;
-    min-height: 24px;
-    border-radius: 6px;
-    background-color: rgb(var(--scrollbarColor, var(--bordersColor)));
-}
+/* Scrollbar rules live in ./scrollbars.css */
 
 /* Links & Media */
 a,

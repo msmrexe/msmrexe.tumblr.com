@@ -208,22 +208,6 @@ body.has--boxshadow #sb-status {
     padding: 12px !important;
 }
 
-/* Thin custom scrollbar inside the modal */
-#status-modal ::-webkit-scrollbar {
-    width: 3px;
-}
-
-#status-modal ::-webkit-scrollbar-track,
-#status-modal ::-webkit-scrollbar-corner {
-    background-color: transparent !important;
-    margin: 2px 0;
-}
-
-#status-modal ::-webkit-scrollbar-thumb {
-    background-color: rgba(var(--bordersColor), 0.9);
-    border-radius: 4px;
-}
-
 /* Modal header navigation links (back / access logs) */
 #modal-back-btn,
 #header-btn-access-logs {
@@ -354,10 +338,11 @@ body.has--boxshadow #sb-status {
 /* --- History Logs (Connected Timeline) --- */
 .status-history-pane {
     max-height: 380px;
+    overflow-x: auto;
     overflow-y: auto;
     margin-left: -2px;
-    margin-right: -13px;
-    padding-right: 10px;
+    margin-right: -10px;
+    padding-right: 5px;
 }
 
 .history-post-box {
@@ -464,6 +449,7 @@ body.has--boxshadow #sb-status {
     margin: 0 0 3px 0 !important;
     font-size: calc(1em - 1px) !important;
     max-height: 200px;
+    overflow-x: auto;
     overflow-y: auto;
 }
 

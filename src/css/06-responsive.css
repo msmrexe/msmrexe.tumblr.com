@@ -14,6 +14,7 @@
 
     body {
         overflow-x: hidden !important;
+        overflow-x: clip !important;
     }
 
     #container {
@@ -46,7 +47,11 @@
     body {
         height: auto !important;
         min-height: 100vh !important;
+    }
+
+    body {
         overflow-x: hidden;
+        overflow-x: clip;
     }
 
     :root {

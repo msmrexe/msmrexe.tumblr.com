@@ -1042,7 +1042,7 @@ body[data-body-font-family="Ubuntu Mono"] .tags a {
 
 /* --- Notes Tab --- */
 .notes-wrapper {
-    overflow-x: hidden;
+    overflow-x: auto;
     overflow-y: auto;
     max-height: 344px;
     margin: 0;

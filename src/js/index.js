@@ -16,6 +16,7 @@ import { initPinnedToggle } from './pinned-toggle.js';
 import { initNoteCount } from './note-count.js';
 import { initStatusModal } from './status-modal.js';
 import { initMoodPlayer } from './mood-player.js';
+import { initScrollbars } from './scrollbars.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     initBootLoader();
@@ -29,4 +30,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initNoteCount();
     initStatusModal();
     initMoodPlayer();
+    initScrollbars();
 });

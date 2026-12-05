@@ -1,0 +1,530 @@
+/*
+ * Standardized & Modular Retro Pixel Scrollbar System
+ * ---------------------------------------------------
+ * Two-tier 2D pixel-terminal scrollbar architecture matching status.exe & boot loader:
+ *   1. Primary (3px segmented pixel bar in 9px slot):
+ *      Full page (html), post notes (.notes-wrapper), .sb-primary
+ *   2. Slim (2px flat pixel bar in 6px slot):
+ *      Sidebar bio (#desc), status modal panes/bodies, code (pre), .sb-slim
+ *
+ * Cross-browser strategy:
+ *   - Blink / WebKit (Chrome, Edge, Safari): Centered 1px integer path rail + flat
+ *     0px-radius inset pixel bar via transparent border + background-clip: padding-box.
+ *     Constant thickness on hover/touch; retro stepped (@property + steps()) color
+ *     and scan-flicker response on scroll movement, touch, and edge proximity.
+ *   - Gecko / Standard CSS (Firefox & non-WebKit): Scoped inside
+ *     `@supports not selector(::-webkit-scrollbar)` so Chromium 121+ preserves full
+ *     ::-webkit-scrollbar styling.
+ *
+ * Authored by Maryam Rezaee (https://maryamrezaee.me)
+ */
+
+/* ========================================================
+   1. ANIMATABLE @PROPERTY TOKENS
+   ======================================================== */
+@property --sb-grad-a {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: rgba(187, 134, 252, 0.58);
+}
+
+@property --sb-grad-mid {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: rgba(187, 134, 252, 0.78);
+}
+
+@property --sb-grad-b {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: rgba(230, 102, 192, 0.65);
+}
+
+@property --sb-rail-color {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: rgba(187, 134, 252, 0.16);
+}
+
+@property --sb-scan-pos {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 50%;
+}
+
+/* ========================================================
+   2. TIER TOKENS & RETRO STEPPED INTERACTION STATES
+   ======================================================== */
+
+/* --- Primary Tier (Default / Full Page / Notes / Large Boxes) --- */
+html[data-custom-scrollbar="true"] {
+    --sb-gap-color: rgb(var(--backgroundColor));
+    --sb-grad-a: rgba(var(--scrollbarColor, var(--bordersColor)), 0.60);
+    --sb-grad-mid: rgba(var(--scrollbarColor, var(--bordersColor)), 0.80);
+    --sb-grad-b: rgba(var(--linksColor, var(--accent2TextColor)), 0.66);
+    --sb-rail-color: rgba(var(--scrollbarColor, var(--bordersColor)), 0.18);
+    --sb-scan-pos: 50%;
+    transition:
+        --sb-grad-a 0.14s steps(3, end),
+        --sb-grad-mid 0.14s steps(3, end),
+        --sb-grad-b 0.14s steps(3, end),
+        --sb-rail-color 0.14s steps(3, end);
+}
+
+html[data-custom-scrollbar="true"] .notes-wrapper,
+html[data-custom-scrollbar="true"] .sb-primary {
+    --sb-gap-color: rgb(var(--postBgColor));
+    --sb-grad-a: rgba(var(--scrollbarColor, var(--bordersColor)), 0.60);
+    --sb-grad-mid: rgba(var(--scrollbarColor, var(--bordersColor)), 0.80);
+    --sb-grad-b: rgba(var(--linksColor, var(--accent2TextColor)), 0.66);
+    --sb-rail-color: rgba(var(--scrollbarColor, var(--bordersColor)), 0.18);
+    --sb-scan-pos: 50%;
+    transition:
+        --sb-grad-a 0.14s steps(3, end),
+        --sb-grad-mid 0.14s steps(3, end),
+        --sb-grad-b 0.14s steps(3, end),
+        --sb-rail-color 0.14s steps(3, end);
+}
+
+/* Primary active state: constant size, stepped neon highlight */
+html[data-custom-scrollbar="true"].is-scrolling,
+html[data-custom-scrollbar="true"].is-sb-touch,
+html[data-custom-scrollbar="true"].is-sb-edge,
+html[data-custom-scrollbar="true"] .notes-wrapper:hover,
+html[data-custom-scrollbar="true"] .notes-wrapper.is-scrolling,
+html[data-custom-scrollbar="true"] .notes-wrapper.is-sb-touch,
+html[data-custom-scrollbar="true"] .sb-primary:hover,
+html[data-custom-scrollbar="true"] .sb-primary.is-scrolling,
+html[data-custom-scrollbar="true"] .sb-primary.is-sb-touch {
+    --sb-grad-a: rgba(var(--scrollbarColor, var(--bordersColor)), 0.92);
+    --sb-grad-mid: rgba(var(--linksColor, var(--accent2TextColor)), 1);
+    --sb-grad-b: rgba(var(--scrollbarColor, var(--bordersColor)), 0.92);
+    --sb-rail-color: rgba(var(--scrollbarColor, var(--bordersColor)), 0.34);
+}
+
+/* Stepped CRT scan + subtle terminal flicker during scroll movement or touch */
+html[data-custom-scrollbar="true"].is-scrolling,
+html[data-custom-scrollbar="true"].is-sb-touch,
+html[data-custom-scrollbar="true"] .notes-wrapper.is-scrolling,
+html[data-custom-scrollbar="true"] .notes-wrapper.is-sb-touch,
+html[data-custom-scrollbar="true"] .sb-primary.is-scrolling,
+html[data-custom-scrollbar="true"] .sb-primary.is-sb-touch {
+    animation:
+        sb-pixel-scan 0.9s steps(6, end) infinite alternate,
+        sb-terminal-flicker 0.85s step-end infinite;
+}
+
+@keyframes sb-pixel-scan {
+    0%   { --sb-scan-pos: 16%; }
+    100% { --sb-scan-pos: 84%; }
+}
+
+@keyframes sb-terminal-flicker {
+    0%, 72%, 100% { --sb-grad-mid: rgba(var(--linksColor, var(--accent2TextColor)), 1); }
+    76%           { --sb-grad-mid: rgba(var(--scrollbarColor, var(--bordersColor)), 0.55); }
+    82%           { --sb-grad-mid: rgba(var(--linksColor, var(--accent2TextColor)), 0.95); }
+    88%           { --sb-grad-mid: rgba(var(--scrollbarColor, var(--bordersColor)), 0.70); }
+}
+
+/* --- Slim Tier (Bio, Status Modal, Code Blocks & Compact Boxes) --- */
+html[data-custom-scrollbar="true"] #sb-infobox #desc,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body,
+html[data-custom-scrollbar="true"] pre,
+html[data-custom-scrollbar="true"] .sb-slim {
+    --sb-gap-color: rgb(var(--postBgColor));
+    --sb-grad-a: rgba(var(--scrollbarColor, var(--bordersColor)), 0.52);
+    --sb-grad-mid: rgba(var(--scrollbarColor, var(--bordersColor)), 0.65);
+    --sb-grad-b: rgba(var(--linksColor, var(--accent2TextColor)), 0.56);
+    --sb-rail-color: rgba(var(--scrollbarColor, var(--bordersColor)), 0.14);
+    transition:
+        --sb-grad-a 0.12s steps(3, end),
+        --sb-grad-b 0.12s steps(3, end),
+        --sb-rail-color 0.12s steps(3, end);
+}
+
+/* Preserve #sb-infobox #desc expand/collapse transitions alongside scrollbar transitions */
+html[data-custom-scrollbar="true"] #sb-infobox #desc {
+    transition:
+        max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        margin 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        padding 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.25s ease,
+        border-width 0.3s ease,
+        --sb-grad-a 0.12s steps(3, end),
+        --sb-grad-b 0.12s steps(3, end),
+        --sb-rail-color 0.12s steps(3, end);
+}
+
+html[data-custom-scrollbar="true"] #sb-infobox #desc:hover,
+html[data-custom-scrollbar="true"] #sb-infobox #desc.is-scrolling,
+html[data-custom-scrollbar="true"] #sb-infobox #desc.is-sb-touch,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane:hover,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane.is-scrolling,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane.is-sb-touch,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body:hover,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body.is-scrolling,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body.is-sb-touch,
+html[data-custom-scrollbar="true"] pre:hover,
+html[data-custom-scrollbar="true"] pre.is-scrolling,
+html[data-custom-scrollbar="true"] pre.is-sb-touch,
+html[data-custom-scrollbar="true"] .sb-slim:hover,
+html[data-custom-scrollbar="true"] .sb-slim.is-scrolling,
+html[data-custom-scrollbar="true"] .sb-slim.is-sb-touch {
+    --sb-grad-a: rgba(var(--scrollbarColor, var(--bordersColor)), 0.88);
+    --sb-grad-b: rgba(var(--linksColor, var(--accent2TextColor)), 0.94);
+    --sb-rail-color: rgba(var(--scrollbarColor, var(--bordersColor)), 0.28);
+}
+
+html[data-custom-scrollbar="true"] #sb-infobox #desc.is-scrolling,
+html[data-custom-scrollbar="true"] #sb-infobox #desc.is-sb-touch,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane.is-scrolling,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane.is-sb-touch,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body.is-scrolling,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body.is-sb-touch,
+html[data-custom-scrollbar="true"] pre.is-scrolling,
+html[data-custom-scrollbar="true"] pre.is-sb-touch,
+html[data-custom-scrollbar="true"] .sb-slim.is-scrolling,
+html[data-custom-scrollbar="true"] .sb-slim.is-sb-touch {
+    animation: sb-slim-flicker 0.75s step-end infinite;
+}
+
+@keyframes sb-slim-flicker {
+    0%, 78%, 100% { --sb-grad-b: rgba(var(--linksColor, var(--accent2TextColor)), 0.95); }
+    84%           { --sb-grad-b: rgba(var(--scrollbarColor, var(--bordersColor)), 0.65); }
+}
+
+/* ========================================================
+   3. WEBKIT / BLINK SCROLLBAR PSEUDO-ELEMENTS
+   ======================================================== */
+
+/* --- Sizing: Primary (9px slot -> 3px bar) vs Slim (6px slot -> 2px bar) --- */
+html[data-custom-scrollbar="true"]::-webkit-scrollbar,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+html[data-custom-scrollbar="true"] #sb-infobox #desc::-webkit-scrollbar,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane::-webkit-scrollbar,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body::-webkit-scrollbar,
+html[data-custom-scrollbar="true"] pre::-webkit-scrollbar,
+html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+/* Hide legacy scrollbar arrow buttons */
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-button,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* --- Tracks: Exact 1px Integer Path Rail --- */
+/* Primary root (9px -> 4px transparent | 1px rail | 4px transparent) */
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-track:vertical {
+    margin: 0;
+    background-color: rgb(var(--backgroundColor));
+    background-image: linear-gradient(
+        to right,
+        transparent 4px,
+        var(--sb-rail-color) 4px,
+        var(--sb-rail-color) 5px,
+        transparent 5px
+    );
+}
+
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-track:horizontal {
+    margin: 0;
+    background-color: rgb(var(--backgroundColor));
+    background-image: linear-gradient(
+        to bottom,
+        transparent 4px,
+        var(--sb-rail-color) 4px,
+        var(--sb-rail-color) 5px,
+        transparent 5px
+    );
+}
+
+/* Primary inner boxes (9px -> 4px transparent | 1px rail | 4px transparent) */
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-track:vertical {
+    margin: 4px 0;
+    background-color: transparent;
+    background-image: linear-gradient(
+        to right,
+        transparent 4px,
+        var(--sb-rail-color) 4px,
+        var(--sb-rail-color) 5px,
+        transparent 5px
+    );
+}
+
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-track:horizontal {
+    margin: 0 4px;
+    background-color: transparent;
+    background-image: linear-gradient(
+        to bottom,
+        transparent 4px,
+        var(--sb-rail-color) 4px,
+        var(--sb-rail-color) 5px,
+        transparent 5px
+    );
+}
+
+/* Slim inner boxes (6px -> 2.5px transparent | 1px rail | 2.5px transparent) */
+html[data-custom-scrollbar="true"] #sb-infobox #desc::-webkit-scrollbar-track:vertical,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane::-webkit-scrollbar-track:vertical,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body::-webkit-scrollbar-track:vertical,
+html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-track:vertical,
+html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-track:vertical {
+    margin: 4px 0;
+    background-color: transparent;
+    background-image: linear-gradient(
+        to right,
+        transparent 2.5px,
+        var(--sb-rail-color) 2.5px,
+        var(--sb-rail-color) 3.5px,
+        transparent 3.5px
+    );
+}
+
+html[data-custom-scrollbar="true"] #sb-infobox #desc::-webkit-scrollbar-track:horizontal,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane::-webkit-scrollbar-track:horizontal,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body::-webkit-scrollbar-track:horizontal,
+html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-track:horizontal,
+html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-track:horizontal {
+    margin: 0 4px;
+    background-color: transparent;
+    background-image: linear-gradient(
+        to bottom,
+        transparent 2.5px,
+        var(--sb-rail-color) 2.5px,
+        var(--sb-rail-color) 3.5px,
+        transparent 3.5px
+    );
+}
+
+/* --- Corners --- */
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-corner {
+    background-color: rgb(var(--backgroundColor));
+}
+
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-corner {
+    background-color: transparent;
+}
+
+/* --- Thumbs: Flat 2D Pixelated Bars (constant thickness, 0px radius) --- */
+/* Primary thumb: 3px bar inside 9px slot (3px transparent padding all sides) */
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb {
+    min-width: 28px;
+    min-height: 28px;
+    border: 3px solid transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+}
+
+/* Primary vertical: arcade 2px pixel cells + 2px gaps over gradient */
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:vertical,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical {
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+        ),
+        linear-gradient(
+            180deg,
+            var(--sb-grad-a) 0%,
+            var(--sb-grad-mid) var(--sb-scan-pos),
+            var(--sb-grad-b) 100%
+        );
+}
+
+/* Primary horizontal: arcade 2px pixel cells + 2px gaps over horizontal gradient */
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:horizontal,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal {
+    background-image:
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+        ),
+        linear-gradient(
+            90deg,
+            var(--sb-grad-a) 0%,
+            var(--sb-grad-mid) var(--sb-scan-pos),
+            var(--sb-grad-b) 100%
+        );
+}
+
+/* Slim thumb: 2px crisp flat pixel bar inside 6px slot (2px transparent padding all sides) */
+html[data-custom-scrollbar="true"] #sb-infobox #desc::-webkit-scrollbar-thumb,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane::-webkit-scrollbar-thumb,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body::-webkit-scrollbar-thumb,
+html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-thumb,
+html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb {
+    min-width: 20px;
+    min-height: 20px;
+    border: 2px solid transparent;
+    border-radius: 0;
+    background-clip: padding-box;
+}
+
+html[data-custom-scrollbar="true"] #sb-infobox #desc::-webkit-scrollbar-thumb:vertical,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane::-webkit-scrollbar-thumb:vertical,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body::-webkit-scrollbar-thumb:vertical,
+html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-thumb:vertical,
+html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:vertical {
+    background-image: linear-gradient(180deg, var(--sb-grad-a), var(--sb-grad-b));
+}
+
+html[data-custom-scrollbar="true"] #sb-infobox #desc::-webkit-scrollbar-thumb:horizontal,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane::-webkit-scrollbar-thumb:horizontal,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body::-webkit-scrollbar-thumb:horizontal,
+html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-thumb:horizontal,
+html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:horizontal {
+    background-image: linear-gradient(90deg, var(--sb-grad-a), var(--sb-grad-b));
+}
+
+/* Direct Thumb Hover & Dragging (no thickness change, crisp neon shift) */
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:vertical:hover,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical:hover {
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+        ),
+        linear-gradient(
+            180deg,
+            rgba(var(--scrollbarColor, var(--bordersColor)), 0.95),
+            rgba(var(--linksColor, var(--accent2TextColor)), 1)
+        );
+}
+
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:horizontal:hover,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal:hover {
+    background-image:
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(var(--scrollbarColor, var(--bordersColor)), 0.95),
+            rgba(var(--linksColor, var(--accent2TextColor)), 1)
+        );
+}
+
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:vertical:active,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical:active {
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+        ),
+        linear-gradient(
+            180deg,
+            rgba(var(--linksColor, var(--accent2TextColor)), 1),
+            rgba(var(--scrollbarColor, var(--bordersColor)), 1)
+        );
+}
+
+html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:horizontal:active,
+html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal:active {
+    background-image:
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 2px,
+            var(--sb-gap-color, rgb(var(--postBgColor))) 4px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(var(--linksColor, var(--accent2TextColor)), 1),
+            rgba(var(--scrollbarColor, var(--bordersColor)), 1)
+        );
+}
+
+html[data-custom-scrollbar="true"] #sb-infobox #desc::-webkit-scrollbar-thumb:vertical:hover,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane::-webkit-scrollbar-thumb:vertical:hover,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body::-webkit-scrollbar-thumb:vertical:hover,
+html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-thumb:vertical:hover,
+html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:vertical:hover {
+    background-image: linear-gradient(
+        180deg,
+        rgba(var(--scrollbarColor, var(--bordersColor)), 0.95),
+        rgba(var(--linksColor, var(--accent2TextColor)), 1)
+    );
+}
+
+html[data-custom-scrollbar="true"] #sb-infobox #desc::-webkit-scrollbar-thumb:horizontal:hover,
+html[data-custom-scrollbar="true"] #status-modal .status-history-pane::-webkit-scrollbar-thumb:horizontal:hover,
+html[data-custom-scrollbar="true"] #status-modal .status-post-body::-webkit-scrollbar-thumb:horizontal:hover,
+html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-thumb:horizontal:hover,
+html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:horizontal:hover {
+    background-image: linear-gradient(
+        90deg,
+        rgba(var(--scrollbarColor, var(--bordersColor)), 0.95),
+        rgba(var(--linksColor, var(--accent2TextColor)), 1)
+    );
+}
+
+/* ========================================================
+   4. FIREFOX & STANDARD W3C SCROLLBAR FALLBACK
+      (Isolated via @supports not selector(::-webkit-scrollbar)
+      so Chromium 121+ keeps full WebKit scrollbar styling)
+   ======================================================== */
+@supports not selector(::-webkit-scrollbar) {
+    html[data-custom-scrollbar="true"] {
+        scrollbar-width: auto;
+        scrollbar-color: var(--sb-grad-a) rgb(var(--backgroundColor));
+    }
+
+    html[data-custom-scrollbar="true"] .notes-wrapper,
+    html[data-custom-scrollbar="true"] .sb-primary {
+        scrollbar-width: auto;
+        scrollbar-color: var(--sb-grad-a) transparent;
+    }
+
+    html[data-custom-scrollbar="true"] #sb-infobox #desc,
+    html[data-custom-scrollbar="true"] #status-modal .status-history-pane,
+    html[data-custom-scrollbar="true"] #status-modal .status-post-body,
+    html[data-custom-scrollbar="true"] pre,
+    html[data-custom-scrollbar="true"] .sb-slim {
+        scrollbar-width: thin;
+        scrollbar-color: var(--sb-grad-a) transparent;
+    }
+}
+
+/* ========================================================
+   5. REDUCED MOTION SUPPORT
+   ======================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html[data-custom-scrollbar="true"],
+    html[data-custom-scrollbar="true"] .notes-wrapper,
+    html[data-custom-scrollbar="true"] .sb-primary,
+    html[data-custom-scrollbar="true"] #status-modal .status-history-pane,
+    html[data-custom-scrollbar="true"] #status-modal .status-post-body,
+    html[data-custom-scrollbar="true"] pre,
+    html[data-custom-scrollbar="true"] .sb-slim {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+}
