@@ -56,6 +56,13 @@
    2. TIER TOKENS & RETRO STEPPED INTERACTION STATES
    ======================================================== */
 
+:root {
+    --page-sb-width: 9px;
+    --page-sb-right: 10px;
+    --page-sb-gutter: 14px;
+    --page-sb-active-gutter: 0px;
+}
+
 /* --- Primary Tier (Default / Full Page / Notes / Large Boxes) --- */
 html[data-custom-scrollbar="true"] {
     --sb-gap-color: rgb(var(--color-bg));
@@ -64,11 +71,28 @@ html[data-custom-scrollbar="true"] {
     --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.66);
     --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.18);
     --sb-scan-pos: 50%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     transition:
         --sb-grad-a 0.14s steps(3, end),
         --sb-grad-mid 0.14s steps(3, end),
         --sb-grad-b 0.14s steps(3, end),
         --sb-rail-color 0.14s steps(3, end);
+}
+
+/* Reserve right-edge gutter only after boot loader completes (triggers glitch shift) */
+html[data-custom-scrollbar="true"]:not(.is-booting) {
+    --page-sb-active-gutter: calc(var(--page-sb-gutter) + env(safe-area-inset-right, 0px));
+}
+
+html[data-custom-scrollbar="true"]:not(.is-booting) body {
+    padding-right: var(--page-sb-active-gutter);
+}
+
+html.is-sb-dragging,
+html.is-sb-dragging body {
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 html[data-custom-scrollbar="true"] .notes-wrapper,
@@ -195,11 +219,110 @@ html[data-custom-scrollbar="true"] .sb-slim.is-sb-touch {
 }
 
 /* ========================================================
-   3. WEBKIT / BLINK SCROLLBAR PSEUDO-ELEMENTS
+   3. CROSS-DEVICE FULL-PAGE PIXEL SCROLLBAR (#page-scrollbar)
+      (Replaces native root scrollbar so it renders identically
+      on Android, iOS, Firefox, Safari, and desktop Chromium)
+   ======================================================== */
+
+html[data-custom-scrollbar="true"]::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+html[data-custom-scrollbar="true"].is-booting #page-scrollbar,
+html[data-custom-scrollbar="true"] #page-scrollbar.is-hidden {
+    display: none;
+}
+
+html[data-custom-scrollbar="true"] #page-scrollbar {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    right: calc(var(--page-sb-right) - 6px + env(safe-area-inset-right, 0px));
+    width: 21px;
+    z-index: 9998;
+    display: flex;
+    justify-content: center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: inherit;
+}
+
+html[data-custom-scrollbar="true"] #page-scrollbar .page-scrollbar-track {
+    position: relative;
+    width: var(--page-sb-width);
+    height: 100%;
+    background-color: transparent;
+    background-image: linear-gradient(
+        to right,
+        transparent 4px,
+        var(--sb-rail-color) 4px,
+        var(--sb-rail-color) 5px,
+        transparent 5px
+    );
+}
+
+html[data-custom-scrollbar="true"] #page-scrollbar .page-scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    left: 3px;
+    width: 3px;
+    min-height: 28px;
+    border-radius: 0;
+    will-change: transform, height;
+    background-image: linear-gradient(
+        180deg,
+        var(--sb-grad-a) 0%,
+        var(--sb-grad-mid) var(--sb-scan-pos),
+        var(--sb-grad-b) 100%
+    );
+    -webkit-mask-image: repeating-linear-gradient(
+        to bottom,
+        #000 0,
+        #000 2px,
+        transparent 2px,
+        transparent 4px
+    );
+    mask-image: repeating-linear-gradient(
+        to bottom,
+        #000 0,
+        #000 2px,
+        transparent 2px,
+        transparent 4px
+    );
+}
+
+html[data-custom-scrollbar="true"] #page-scrollbar:hover,
+html[data-custom-scrollbar="true"] #page-scrollbar.is-dragging {
+    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.92);
+    --sb-grad-mid: rgba(var(--color-link, var(--color-accent-2-text)), 1);
+    --sb-grad-b: rgba(var(--color-scrollbar, var(--color-border)), 0.92);
+    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.34);
+}
+
+html[data-custom-scrollbar="true"] #page-scrollbar:hover .page-scrollbar-thumb {
+    background-image: linear-gradient(
+        180deg,
+        rgba(var(--color-scrollbar, var(--color-border)), 0.95),
+        rgba(var(--color-link, var(--color-accent-2-text)), 1)
+    );
+}
+
+html[data-custom-scrollbar="true"] #page-scrollbar.is-dragging .page-scrollbar-thumb {
+    background-image: linear-gradient(
+        180deg,
+        rgba(var(--color-link, var(--color-accent-2-text)), 1),
+        rgba(var(--color-scrollbar, var(--color-border)), 1)
+    );
+}
+
+/* ========================================================
+   4. WEBKIT / BLINK INNER SCROLLBAR PSEUDO-ELEMENTS
    ======================================================== */
 
 /* --- Sizing: Primary (9px slot -> 3px bar) vs Slim (6px slot -> 2px bar) --- */
-html[data-custom-scrollbar="true"]::-webkit-scrollbar,
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar {
     width: 9px;
     height: 9px;
@@ -215,7 +338,6 @@ html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar {
 }
 
 /* Hide legacy scrollbar arrow buttons */
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-button,
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-button {
     display: none;
     width: 0;
@@ -223,31 +345,6 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-button {
 }
 
 /* --- Tracks: Exact 1px Integer Path Rail --- */
-/* Primary root (9px -> 4px transparent | 1px rail | 4px transparent) */
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-track:vertical {
-    margin: 0;
-    background-color: rgb(var(--color-bg));
-    background-image: linear-gradient(
-        to right,
-        transparent 4px,
-        var(--sb-rail-color) 4px,
-        var(--sb-rail-color) 5px,
-        transparent 5px
-    );
-}
-
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-track:horizontal {
-    margin: 0;
-    background-color: rgb(var(--color-bg));
-    background-image: linear-gradient(
-        to bottom,
-        transparent 4px,
-        var(--sb-rail-color) 4px,
-        var(--sb-rail-color) 5px,
-        transparent 5px
-    );
-}
-
 /* Primary inner boxes (9px -> 4px transparent | 1px rail | 4px transparent) */
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-track:vertical {
     margin: 4px 0;
@@ -307,17 +404,12 @@ html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-track:horizontal 
 }
 
 /* --- Corners --- */
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-corner {
-    background-color: rgb(var(--color-bg));
-}
-
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-corner {
     background-color: transparent;
 }
 
 /* --- Thumbs: Flat 2D Pixelated Bars (constant thickness, 0px radius) --- */
 /* Primary thumb: 3px bar inside 9px slot (3px transparent padding all sides) */
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb,
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb {
     min-width: 28px;
     min-height: 28px;
@@ -327,7 +419,6 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb {
 }
 
 /* Primary vertical: arcade 2px pixel cells + 2px gaps over gradient */
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:vertical,
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical {
     background-image:
         repeating-linear-gradient(
@@ -346,7 +437,6 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical {
 }
 
 /* Primary horizontal: arcade 2px pixel cells + 2px gaps over horizontal gradient */
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:horizontal,
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal {
     background-image:
         repeating-linear-gradient(
@@ -394,7 +484,6 @@ html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:horizontal 
 }
 
 /* Direct Thumb Hover & Dragging (no thickness change, crisp neon shift) */
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:vertical:hover,
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical:hover {
     background-image:
         repeating-linear-gradient(
@@ -411,7 +500,6 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical:hover {
         );
 }
 
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:horizontal:hover,
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal:hover {
     background-image:
         repeating-linear-gradient(
@@ -428,7 +516,6 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal:hover {
         );
 }
 
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:vertical:active,
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical:active {
     background-image:
         repeating-linear-gradient(
@@ -445,7 +532,6 @@ html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical:active {
         );
 }
 
-html[data-custom-scrollbar="true"]::-webkit-scrollbar-thumb:horizontal:active,
 html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal:active {
     background-image:
         repeating-linear-gradient(
@@ -487,16 +573,11 @@ html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:horizontal:
 }
 
 /* ========================================================
-   4. FIREFOX & STANDARD W3C SCROLLBAR FALLBACK
+   5. FIREFOX & STANDARD W3C INNER SCROLLBAR FALLBACK
       (Isolated via @supports not selector(::-webkit-scrollbar)
       so Chromium 121+ keeps full WebKit scrollbar styling)
    ======================================================== */
 @supports not selector(::-webkit-scrollbar) {
-    html[data-custom-scrollbar="true"] {
-        scrollbar-width: auto;
-        scrollbar-color: var(--sb-grad-a) rgb(var(--color-bg));
-    }
-
     html[data-custom-scrollbar="true"] .notes-wrapper,
     html[data-custom-scrollbar="true"] .sb-primary {
         scrollbar-width: auto;
@@ -514,7 +595,7 @@ html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:horizontal:
 }
 
 /* ========================================================
-   5. REDUCED MOTION SUPPORT
+   6. REDUCED MOTION SUPPORT
    ======================================================== */
 @media (prefers-reduced-motion: reduce) {
     html[data-custom-scrollbar="true"],

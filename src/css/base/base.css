@@ -65,7 +65,6 @@ summary {
 html {
     background-color: rgb(var(--color-bg));
     overflow-y: scroll;
-    scrollbar-gutter: stable;
 }
 
 body {

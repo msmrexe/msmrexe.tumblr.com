@@ -110,10 +110,10 @@
     #sb-infobox.is-scrolled {
         position: fixed !important;
         top: 15px !important;
-        left: 50% !important;
+        left: calc(50% - var(--page-sb-active-gutter, 0px) / 2) !important;
         transform: translateX(-50%) !important;
         z-index: 9999 !important;
-        width: calc(100% - 50px) !important;
+        width: calc(100% - 50px - var(--page-sb-active-gutter, 0px)) !important;
     }
 
     #sb-infobox.is-scrolled #desc {
