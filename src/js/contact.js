@@ -3,15 +3,15 @@
  * Bundled by esbuild -> dist/contact.min.js
  */
 
-import './cursors.js';
-import './vendor-bundle.js';
-import { initPixelutionCore } from './pixelution-core.js';
-import { initInternalLinks } from './internal-links.js';
-import { initBackToTop } from './back-to-top.js';
-import { initAvatarProtect } from './avatar-protect.js';
-import { initCopyrightYear } from './copyright-year.js';
-import { initMoodPlayer } from './mood-player.js';
-import { initScrollbars } from './scrollbars.js';
+import './utils/cursors.js';
+import './core/vendor-bundle.js';
+import { initPixelutionCore } from './core/pixelution-core.js';
+import { initInternalLinks } from './utils/internal-links.js';
+import { initBackToTop } from './components/back-to-top.js';
+import { initAvatarProtect } from './utils/avatar-protect.js';
+import { initCopyrightYear } from './utils/copyright-year.js';
+import { initMoodPlayer } from './components/mood-player.js';
+import { initScrollbars } from './utils/scrollbars.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     initPixelutionCore();

@@ -10,8 +10,8 @@
  * - PXU Photoset: https://static.tumblr.com/kmw8hta/rVKpb21vn/pxuphotoset.min.js
  */
 
-const jq = require('../vendor/jquery-1.12.4.min.js');
+const jq = require('../../vendor/jquery-1.12.4.min.js');
 window.$ = window.jQuery = jq;
 
-require('../vendor/tooltipster.main.min.js');
-require('../vendor/pxuphotoset.min.js');
+require('../../vendor/tooltipster.main.min.js');
+require('../../vendor/pxuphotoset.min.js');

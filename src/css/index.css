@@ -3,10 +3,14 @@
  * Bundled by esbuild -> dist/theme.min.css
  */
 
-@import "./00-fonts.css";
-@import "./01-base.css";
-@import "./02-layout.css";
-@import "./03-posts.css";
-@import "./04-components.css";
-@import "./scrollbars.css";
-@import "./06-responsive.css";
+@import "./base/fonts.css";
+@import "./base/base.css";
+@import "./layout/layout.css";
+@import "./layout/posts.css";
+@import "./components/status-widget.css";
+@import "./components/status-modal.css";
+@import "./components/back-to-top.css";
+@import "./components/boot-loader.css";
+@import "./components/message-helpers.css";
+@import "./base/scrollbars.css";
+@import "./layout/responsive.css";

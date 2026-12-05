@@ -1,0 +1,75 @@
+/* ========================================================
+   3. BACK TO TOP BUTTON
+   ======================================================== */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 24px;
+    height: 24px;
+    z-index: 9999;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease-in-out;
+    color: rgb(var(--accent1TextColor));
+    background-color: rgb(var(--accent1BgColor));
+    box-shadow:
+        0 -2px 0 0 rgb(var(--accent1BgColor)),
+        2px 0 0 0 rgb(var(--accent1BgColor)),
+        0 2px 0 0 rgb(var(--accent1BgColor)),
+        -2px 0 0 0 rgb(var(--accent1BgColor)),
+        0 0 0 2px rgb(var(--bordersColor)),
+        0 -4px 0 0 rgb(var(--bordersColor)),
+        4px 0 0 0 rgb(var(--bordersColor)),
+        0 4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 0 rgb(var(--bordersColor));
+}
+
+#back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#back-to-top:hover {
+    color: rgb(var(--boxShadowsColor));
+    background-color: #bb86fc;
+    box-shadow:
+        0 -2px 0 0 #bb86fc,
+        2px 0 0 0 #bb86fc,
+        0 2px 0 0 #bb86fc,
+        -2px 0 0 0 #bb86fc,
+        0 0 0 2px rgb(var(--bordersColor)),
+        0 -4px 0 0 rgb(var(--bordersColor)),
+        4px 0 0 0 rgb(var(--bordersColor)),
+        0 4px 0 0 rgb(var(--bordersColor)),
+        -4px 0 0 0 rgb(var(--bordersColor));
+    transform: translateY(-4px);
+}
+
+#back-to-top:active {
+    transform: scale(0.9) translateY(2px);
+}
+
+#back-to-top i {
+    font-size: 16px;
+    line-height: 1;
+}
+
+body.has--boxshadow #back-to-top {
+    -webkit-filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(4px 4px 0 rgb(var(--boxShadowsColor)));
+}
+
+body.has--boxshadow #back-to-top:hover {
+    -webkit-filter: drop-shadow(6px 8px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(6px 8px 0 rgb(var(--boxShadowsColor)));
+}
+
+body.has--boxshadow #back-to-top:active {
+    -webkit-filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
+    filter: drop-shadow(2px 2px 0 rgb(var(--boxShadowsColor)));
+}
