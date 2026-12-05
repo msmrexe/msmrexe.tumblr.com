@@ -11,7 +11,7 @@
  *   - Blink / WebKit (Chrome, Edge, Safari): Centered 1px integer path rail + flat
  *     0px-radius inset pixel bar via transparent border + background-clip: padding-box.
  *     Constant thickness on hover/touch; retro stepped (@property + steps()) color
- *     and scan-flicker response on scroll movement, touch, and edge proximity.
+ *     and scan-flicker response on scroll movement, touch, hover, and hold.
  *   - Gecko / Standard CSS (Firefox & non-WebKit): Scoped inside
  *     `@supports not selector(::-webkit-scrollbar)` so Chromium 121+ preserves full
  *     ::-webkit-scrollbar styling.
@@ -66,18 +66,13 @@
 /* --- Primary Tier (Default / Full Page / Notes / Large Boxes) --- */
 html[data-custom-scrollbar="true"] {
     --sb-gap-color: rgb(var(--color-bg));
-    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.60);
-    --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.80);
-    --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.66);
-    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.18);
+    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.78);
+    --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.90);
+    --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.82);
+    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.22);
     --sb-scan-pos: 50%;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    transition:
-        --sb-grad-a 0.14s steps(3, end),
-        --sb-grad-mid 0.14s steps(3, end),
-        --sb-grad-b 0.14s steps(3, end),
-        --sb-rail-color 0.14s steps(3, end);
 }
 
 /* Reserve right-edge gutter only after boot loader completes (triggers glitch shift) */
@@ -98,9 +93,9 @@ html.is-sb-dragging body {
 html[data-custom-scrollbar="true"] .notes-wrapper,
 html[data-custom-scrollbar="true"] .sb-primary {
     --sb-gap-color: rgb(var(--color-post-bg));
-    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.60);
-    --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.80);
-    --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.66);
+    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.68);
+    --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.84);
+    --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.72);
     --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.18);
     --sb-scan-pos: 50%;
     transition:
@@ -110,25 +105,26 @@ html[data-custom-scrollbar="true"] .sb-primary {
         --sb-rail-color 0.14s steps(3, end);
 }
 
-/* Primary active state: constant size, stepped neon highlight */
-html[data-custom-scrollbar="true"].is-scrolling,
-html[data-custom-scrollbar="true"].is-sb-touch,
-html[data-custom-scrollbar="true"].is-sb-edge,
+/* Primary active state: scroll/touch, track hover, or hold */
+html[data-custom-scrollbar="true"].is-scrolling #page-scrollbar,
+html[data-custom-scrollbar="true"].is-sb-touch #page-scrollbar,
+html[data-custom-scrollbar="true"] #page-scrollbar .page-scrollbar-track:hover,
+html[data-custom-scrollbar="true"] #page-scrollbar.is-dragging,
 html[data-custom-scrollbar="true"] .notes-wrapper:hover,
 html[data-custom-scrollbar="true"] .notes-wrapper.is-scrolling,
 html[data-custom-scrollbar="true"] .notes-wrapper.is-sb-touch,
 html[data-custom-scrollbar="true"] .sb-primary:hover,
 html[data-custom-scrollbar="true"] .sb-primary.is-scrolling,
 html[data-custom-scrollbar="true"] .sb-primary.is-sb-touch {
-    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.92);
+    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.95);
     --sb-grad-mid: rgba(var(--color-link, var(--color-accent-2-text)), 1);
-    --sb-grad-b: rgba(var(--color-scrollbar, var(--color-border)), 0.92);
-    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.34);
+    --sb-grad-b: rgba(var(--color-scrollbar, var(--color-border)), 0.95);
+    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.36);
 }
 
-/* Stepped CRT scan + subtle terminal flicker during scroll movement or touch */
-html[data-custom-scrollbar="true"].is-scrolling,
-html[data-custom-scrollbar="true"].is-sb-touch,
+/* Stepped CRT scan + terminal flicker during scroll movement or touch (scoped off html) */
+html[data-custom-scrollbar="true"].is-scrolling #page-scrollbar,
+html[data-custom-scrollbar="true"].is-sb-touch #page-scrollbar,
 html[data-custom-scrollbar="true"] .notes-wrapper.is-scrolling,
 html[data-custom-scrollbar="true"] .notes-wrapper.is-sb-touch,
 html[data-custom-scrollbar="true"] .sb-primary.is-scrolling,
@@ -136,6 +132,11 @@ html[data-custom-scrollbar="true"] .sb-primary.is-sb-touch {
     animation:
         sb-pixel-scan 0.9s steps(6, end) infinite alternate,
         sb-terminal-flicker 0.85s step-end infinite;
+}
+
+/* Fixed (no flicker) while holding/dragging */
+html[data-custom-scrollbar="true"] #page-scrollbar.is-dragging {
+    animation: none;
 }
 
 @keyframes sb-pixel-scan {
@@ -157,9 +158,9 @@ html[data-custom-scrollbar="true"] #status-modal .status-post-body,
 html[data-custom-scrollbar="true"] pre,
 html[data-custom-scrollbar="true"] .sb-slim {
     --sb-gap-color: rgb(var(--color-post-bg));
-    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.52);
-    --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.65);
-    --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.56);
+    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.56);
+    --sb-grad-mid: rgba(var(--color-scrollbar, var(--color-border)), 0.70);
+    --sb-grad-b: rgba(var(--color-link, var(--color-accent-2-text)), 0.60);
     --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.14);
     transition:
         --sb-grad-a 0.12s steps(3, end),
@@ -245,16 +246,30 @@ html[data-custom-scrollbar="true"] #page-scrollbar {
     display: flex;
     justify-content: center;
     touch-action: none;
+    pointer-events: none;
     user-select: none;
     -webkit-user-select: none;
-    cursor: inherit;
+    transition:
+        --sb-grad-a 0.14s steps(3, end),
+        --sb-grad-mid 0.14s steps(3, end),
+        --sb-grad-b 0.14s steps(3, end),
+        --sb-rail-color 0.14s steps(3, end);
+}
+
+@media (pointer: coarse) {
+    html[data-custom-scrollbar="true"] #page-scrollbar {
+        pointer-events: auto;
+    }
 }
 
 html[data-custom-scrollbar="true"] #page-scrollbar .page-scrollbar-track {
     position: relative;
     width: var(--page-sb-width);
     height: 100%;
+    pointer-events: auto;
     background-color: transparent;
+    -webkit-filter: drop-shadow(1px 1px 0 rgb(var(--color-shadow)));
+    filter: drop-shadow(1px 1px 0 rgb(var(--color-shadow)));
     background-image: linear-gradient(
         to right,
         transparent 4px,
@@ -271,7 +286,7 @@ html[data-custom-scrollbar="true"] #page-scrollbar .page-scrollbar-thumb {
     width: 3px;
     min-height: 28px;
     border-radius: 0;
-    will-change: transform, height;
+    will-change: transform;
     background-image: linear-gradient(
         180deg,
         var(--sb-grad-a) 0%,
@@ -294,15 +309,7 @@ html[data-custom-scrollbar="true"] #page-scrollbar .page-scrollbar-thumb {
     );
 }
 
-html[data-custom-scrollbar="true"] #page-scrollbar:hover,
-html[data-custom-scrollbar="true"] #page-scrollbar.is-dragging {
-    --sb-grad-a: rgba(var(--color-scrollbar, var(--color-border)), 0.92);
-    --sb-grad-mid: rgba(var(--color-link, var(--color-accent-2-text)), 1);
-    --sb-grad-b: rgba(var(--color-scrollbar, var(--color-border)), 0.92);
-    --sb-rail-color: rgba(var(--color-scrollbar, var(--color-border)), 0.34);
-}
-
-html[data-custom-scrollbar="true"] #page-scrollbar:hover .page-scrollbar-thumb {
+html[data-custom-scrollbar="true"] #page-scrollbar .page-scrollbar-track:hover .page-scrollbar-thumb {
     background-image: linear-gradient(
         180deg,
         rgba(var(--color-scrollbar, var(--color-border)), 0.95),
@@ -483,95 +490,6 @@ html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:horizontal 
     background-image: linear-gradient(90deg, var(--sb-grad-a), var(--sb-grad-b));
 }
 
-/* Direct Thumb Hover & Dragging (no thickness change, crisp neon shift) */
-html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical:hover {
-    background-image:
-        repeating-linear-gradient(
-            to bottom,
-            transparent 0,
-            transparent 2px,
-            var(--sb-gap-color, rgb(var(--color-post-bg))) 2px,
-            var(--sb-gap-color, rgb(var(--color-post-bg))) 4px
-        ),
-        linear-gradient(
-            180deg,
-            rgba(var(--color-scrollbar, var(--color-border)), 0.95),
-            rgba(var(--color-link, var(--color-accent-2-text)), 1)
-        );
-}
-
-html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal:hover {
-    background-image:
-        repeating-linear-gradient(
-            to right,
-            transparent 0,
-            transparent 2px,
-            var(--sb-gap-color, rgb(var(--color-post-bg))) 2px,
-            var(--sb-gap-color, rgb(var(--color-post-bg))) 4px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(var(--color-scrollbar, var(--color-border)), 0.95),
-            rgba(var(--color-link, var(--color-accent-2-text)), 1)
-        );
-}
-
-html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:vertical:active {
-    background-image:
-        repeating-linear-gradient(
-            to bottom,
-            transparent 0,
-            transparent 2px,
-            var(--sb-gap-color, rgb(var(--color-post-bg))) 2px,
-            var(--sb-gap-color, rgb(var(--color-post-bg))) 4px
-        ),
-        linear-gradient(
-            180deg,
-            rgba(var(--color-link, var(--color-accent-2-text)), 1),
-            rgba(var(--color-scrollbar, var(--color-border)), 1)
-        );
-}
-
-html[data-custom-scrollbar="true"] ::-webkit-scrollbar-thumb:horizontal:active {
-    background-image:
-        repeating-linear-gradient(
-            to right,
-            transparent 0,
-            transparent 2px,
-            var(--sb-gap-color, rgb(var(--color-post-bg))) 2px,
-            var(--sb-gap-color, rgb(var(--color-post-bg))) 4px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(var(--color-link, var(--color-accent-2-text)), 1),
-            rgba(var(--color-scrollbar, var(--color-border)), 1)
-        );
-}
-
-html[data-custom-scrollbar="true"] #sb-infobox #desc::-webkit-scrollbar-thumb:vertical:hover,
-html[data-custom-scrollbar="true"] #status-modal .status-history-pane::-webkit-scrollbar-thumb:vertical:hover,
-html[data-custom-scrollbar="true"] #status-modal .status-post-body::-webkit-scrollbar-thumb:vertical:hover,
-html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-thumb:vertical:hover,
-html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:vertical:hover {
-    background-image: linear-gradient(
-        180deg,
-        rgba(var(--color-scrollbar, var(--color-border)), 0.95),
-        rgba(var(--color-link, var(--color-accent-2-text)), 1)
-    );
-}
-
-html[data-custom-scrollbar="true"] #sb-infobox #desc::-webkit-scrollbar-thumb:horizontal:hover,
-html[data-custom-scrollbar="true"] #status-modal .status-history-pane::-webkit-scrollbar-thumb:horizontal:hover,
-html[data-custom-scrollbar="true"] #status-modal .status-post-body::-webkit-scrollbar-thumb:horizontal:hover,
-html[data-custom-scrollbar="true"] pre::-webkit-scrollbar-thumb:horizontal:hover,
-html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:horizontal:hover {
-    background-image: linear-gradient(
-        90deg,
-        rgba(var(--color-scrollbar, var(--color-border)), 0.95),
-        rgba(var(--color-link, var(--color-accent-2-text)), 1)
-    );
-}
-
 /* ========================================================
    5. FIREFOX & STANDARD W3C INNER SCROLLBAR FALLBACK
       (Isolated via @supports not selector(::-webkit-scrollbar)
@@ -598,9 +516,10 @@ html[data-custom-scrollbar="true"] .sb-slim::-webkit-scrollbar-thumb:horizontal:
    6. REDUCED MOTION SUPPORT
    ======================================================== */
 @media (prefers-reduced-motion: reduce) {
-    html[data-custom-scrollbar="true"],
+    html[data-custom-scrollbar="true"] #page-scrollbar,
     html[data-custom-scrollbar="true"] .notes-wrapper,
     html[data-custom-scrollbar="true"] .sb-primary,
+    html[data-custom-scrollbar="true"] #sb-infobox #desc,
     html[data-custom-scrollbar="true"] #status-modal .status-history-pane,
     html[data-custom-scrollbar="true"] #status-modal .status-post-body,
     html[data-custom-scrollbar="true"] pre,

@@ -55,12 +55,16 @@
     const style = document.createElement('style');
 
     style.textContent = `
-        body {
+        html, body, #page-scrollbar {
             cursor: ${randomSet.bodyFallback}, auto;
             cursor: -webkit-image-set(${randomSet.bodyHiRes} ${randomSet.scale}), auto;
             cursor: image-set(${randomSet.bodyHiRes} ${randomSet.scale}), auto;
         }
-        a, button, label, input, .tbutton-wrapper label {
+        a, button, label, input, .tbutton-wrapper label,
+        #page-scrollbar .page-scrollbar-track,
+        #page-scrollbar .page-scrollbar-thumb,
+        html.is-sb-dragging,
+        html.is-sb-dragging * {
             cursor: ${randomSet.hoverFallback}, auto !important;
             cursor: -webkit-image-set(${randomSet.hoverHiRes} ${randomSet.scale}), auto !important;
             cursor: image-set(${randomSet.hoverHiRes} ${randomSet.scale}), auto !important;
